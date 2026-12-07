@@ -11,9 +11,9 @@
 
 [package]
 edition = "2021"
-rust-version = "1.88"
+rust-version = "1.98"
 name = "cargo-c"
-version = "0.10.16+cargo-0.91.0"
+version = "0.10.28+cargo-0.101.0"
 authors = ["Luca Barbato <lu_zero@gentoo.org>"]
 build = false
 autolib = false
@@ -61,8 +61,14 @@ path = "src/bin/ctest.rs"
 [dependencies.anyhow]
 version = "1.0"
 
+[dependencies.camino]
+version = "1.2.2"
+
 [dependencies.cargo]
-version = "0.91.0"
+version = "0.101.0"
+
+[dependencies.cargo-platform]
+version = "0.3.1"
 
 [dependencies.cargo-util]
 version = "0.2"
@@ -70,9 +76,6 @@ version = "0.2"
 [dependencies.cbindgen]
 version = "0.29.0"
 default-features = false
-
-[dependencies.cc]
-version = "1.0"
 
 [dependencies.clap]
 version = "4.5.18"
@@ -84,20 +87,23 @@ features = [
     "wrap_help",
 ]
 
+[dependencies.clap_complete]
+version = "4.5.65"
+
 [dependencies.glob]
 version = "0.3"
 
 [dependencies.implib]
-version = "0.4.0"
+version = "0.6.0"
 
 [dependencies.itertools]
-version = "0.14"
+version = "0.15"
 
 [dependencies.log]
 version = "0.4"
 
 [dependencies.object]
-version = "0.37.1"
+version = "0.41.0"
 features = [
     "std",
     "read_core",
@@ -121,7 +127,7 @@ version = "1.0"
 version = "1.0.62"
 
 [dependencies.toml]
-version = "0.9"
+version = "1.1"
 
 [profile.release-strip]
 inherits = "release-strip-lto"
