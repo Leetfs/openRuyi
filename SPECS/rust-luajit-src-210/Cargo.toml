@@ -10,9 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
+edition = "2024"
 name = "luajit-src"
-version = "210.6.6+707c12b"
+version = "210.7.5+63c8f1a"
 authors = ["Aleksandr Orlenko <zxteam@protonmail.com>"]
 build = false
 exclude = [
