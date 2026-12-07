@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name curl-sys
-%global full_version 0.4.87+curl-8.19.0
+%global full_version 0.4.91+curl-8.22.0
 %global pkgname curl-sys-0.4
 
 Name:           rust-curl-sys-0.4
-Version:        0.4.87
+Version:        0.4.91
 Release:        %autorelease
 Summary:        Rust crate "curl-sys"
 License:        MIT
-URL:            https://github.com/alexcrichton/curl-rust
-#!RemoteAsset:  sha256:61a460380f0ef783703dcbe909107f39c162adeac050d73c850055118b5b6327
+URL:            https://github.com/sagebind/curl-rust
+#!RemoteAsset:  sha256:cd39579123e45bf762716bb893d43886ed1cabe6289455be29a4f1d4e37afb06
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -26,6 +26,7 @@ Requires:       crate(libz-sys-1/libc) >= 1.0.18
 Requires:       crate(pkg-config-0.3) >= 0.3.3
 Requires:       crate(windows-sys-0.59/default) >= 0.59.0
 Requires:       crate(windows-sys-0.59/win32-networking-winsock) >= 0.59.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/force-system-lib-on-osx) = %{version}
 Provides:       crate(%{pkgname}/mesalink) = %{version}
@@ -39,6 +40,16 @@ Provides:       crate(%{pkgname}/windows-static-ssl) = %{version}
 
 %description
 Source code for takopackized Rust crate "curl-sys"
+
+%package     -n %{name}+apple-sectrust
+Summary:        Native bindings to the libcurl library - feature "apple-sectrust"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(%{pkgname}/ssl) = %{version}
+Requires:       crate(%{pkgname}/static-curl) = %{version}
+Provides:       crate(%{pkgname}/apple-sectrust) = %{version}
+
+%description -n %{name}+apple-sectrust
+This metapackage enables feature "apple-sectrust" for the Rust curl-sys crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+libnghttp2-sys
 Summary:        Native bindings to the libcurl library - feature "libnghttp2-sys" and 1 more
