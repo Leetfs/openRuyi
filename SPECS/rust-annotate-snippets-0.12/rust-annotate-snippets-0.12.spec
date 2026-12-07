@@ -1,20 +1,19 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
-# SPDX-FileContributor: Jingwiw <wangjingwei@iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name annotate-snippets
-%global full_version 0.12.13
+%global full_version 0.12.18
 %global pkgname annotate-snippets-0.12
 
 Name:           rust-annotate-snippets-0.12
-Version:        0.12.13
+Version:        0.12.18
 Release:        %autorelease
 Summary:        Rust crate "annotate-snippets"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/rust-lang/annotate-snippets-rs
-#!RemoteAsset:  sha256:74fc7650eedcb2fee505aad48491529e408f0e854c2d9f63eb86c1361b9b3f93
+#!RemoteAsset:  sha256:0258346f92c78dbc5b336b9a5b27c64447aa10643bc64e651db2edb145361564
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -53,8 +52,6 @@ This metapackage enables feature "std" for the Rust annotate-snippets crate, by 
 Additionally, this package also provides the "default" feature.
 
 %files
-%license %{_datadir}/cargo/registry/%{crate_name}-%{version}/LICENSE-APACHE
-%license %{_datadir}/cargo/registry/%{crate_name}-%{version}/LICENSE-MIT
 %{_datadir}/cargo/registry/%{crate_name}-%{version}/
 
 %changelog
