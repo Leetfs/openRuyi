@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name deadpool
-%global full_version 0.13.0
+%global full_version 0.13.1
 %global pkgname deadpool-0.13
 
 Name:           rust-deadpool-0.13
-Version:        0.13.0
+Version:        0.13.1
 Release:        %autorelease
 Summary:        Rust crate "deadpool"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/deadpool-rs/deadpool
-#!RemoteAsset:  sha256:883466cb8db62725aee5f4a6011e8a5d42912b42632df32aad57fc91127c6e04
+#!RemoteAsset:  sha256:3e98a7e119cd347f4201e1159b19831029e203e2d8b790547708e8157b4acf1e
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -21,9 +21,9 @@ BuildSystem:    rustcrates
 BuildRequires:  rust-rpm-macros
 
 Requires:       crate(deadpool-runtime-0.3/default) >= 0.3.0
-Requires:       crate(num-cpus-1/default) >= 1.11.1
 Requires:       crate(tokio-1/default) >= 1.5.0
 Requires:       crate(tokio-1/sync) >= 1.5.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/managed) = %{version}
 Provides:       crate(%{pkgname}/unmanaged) = %{version}
