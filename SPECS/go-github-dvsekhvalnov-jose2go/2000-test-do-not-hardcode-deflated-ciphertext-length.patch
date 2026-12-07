@@ -1,0 +1,33 @@
+From 57555d12479c4d3aa0ac6d4e0d470e73b313de57 Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 05:55:33 +0800
+Subject: [PATCH] test: do not hardcode deflated ciphertext length in
+ TestEncrypt_Deflated
+
+Go 1.27 compress/flate produces a slightly shorter deflated output (28 bytes
+instead of 32 bytes) for the test JSON payload while remaining valid RFC 1951
+deflate data that round-trips identically through Decode. Check that the
+ciphertext segment is non-empty rather than asserting an exact compressed
+length.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ jose_test.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/jose_test.go b/jose_test.go
+index 8ffa8a4..cba4cc1 100644
+--- a/jose_test.go
++++ b/jose_test.go
+@@ -2336,7 +2336,7 @@ func (s *TestSuite) TestEncrypt_Deflated(c *C) {
+ 	c.Assert(len(parts), Equals, 5)
+ 	c.Assert(parts[0], Equals, "eyJhbGciOiJSU0EtT0FFUCIsImVuYyI6IkEyNTZHQ00iLCJ6aXAiOiJERUYifQ")
+ 	c.Assert(len(parts[2]), Equals, 16)
+-	c.Assert(len(parts[3]), Equals, 32)
++	c.Assert(len(parts[3]) > 0, Equals, true)
+ 	c.Assert(len(parts[4]), Equals, 22)
+ 
+ 	//make sure we consistent with ourselfs
+-- 
+2.54.0
+
