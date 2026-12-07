@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name libgit2-sys
-%global full_version 0.18.4+1.9.3
+%global full_version 0.18.8+1.9.7
 %global pkgname libgit2-sys-0.18
 
 Name:           rust-libgit2-sys-0.18
-Version:        0.18.4
+Version:        0.18.8
 Release:        %autorelease
 Summary:        Rust crate "libgit2-sys"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/rust-lang/git2-rs
-#!RemoteAsset:  sha256:9b26f66f35e1871b22efcf7191564123d2a446ca0538cde63c23adfefa9b15b7
+#!RemoteAsset:  sha256:7f7c568b25d7489bc3fb2988ed69ab111d2944d2f5fec3d5c987fe545ea97b50
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
