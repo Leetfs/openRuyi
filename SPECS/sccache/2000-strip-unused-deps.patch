@@ -1,8 +1,22 @@
+From 5598cab4ecada196f909afb4ba85b1817976eff1 Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 04:07:42 +0800
+Subject: [PATCH] Strip unused cloud/dist backend features and dev-dependencies
+
+Build sccache with local disk caching only by dropping optional remote/cloud
+storage dependencies, sccache-dist binary, and dev-dependencies while keeping
+the remote cache feature keys empty to satisfy #[deny(unexpected_cfgs)].
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ Cargo.toml | 268 ++---------------------------------------------------
+ 1 file changed, 10 insertions(+), 258 deletions(-)
+
 diff --git a/Cargo.toml b/Cargo.toml
-index ce3ec7f..fb2c9c8 100644
+index 44857fd..b2f7e3b 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -42,88 +42,9 @@
+@@ -42,107 +42,18 @@ pkg-fmt = "zip"
  pkg-fmt = "zip"
  
  [features]
@@ -20,12 +34,14 @@ index ce3ec7f..fb2c9c8 100644
 -]
 -azure = [
 -    "opendal/services-azblob",
--    "reqsign",
+-    "opendal-layer-logging",
+-    "opendal-http-transport-reqwest",
 -    "reqwest",
 -]
 -cos = [
 -    "opendal/services-cos",
--    "reqsign",
+-    "opendal-layer-logging",
+-    "opendal-http-transport-reqwest",
 -    "reqwest",
 -]
 -default = ["all"]
@@ -55,31 +71,54 @@ index ce3ec7f..fb2c9c8 100644
 -]
 -gcs = [
 -    "opendal/services-gcs",
--    "reqsign",
+-    "opendal-layer-logging",
+-    "opendal-http-transport-reqwest",
+-    "reqsign-google",
 -    "url",
 -    "reqwest",
 -]
 -gha = [
 -    "opendal/services-ghac",
+-    "opendal-layer-logging",
+-    "opendal-http-transport-reqwest",
 -    "reqwest",
 -]
--memcached = ["opendal/services-memcached"]
+-memcached = [
+-    "opendal/services-memcached",
+-    "opendal-layer-logging",
+-]
++azure = []
++cos = []
 +default = []
++gcs = []
++gha = []
++memcached = []
  native-zlib = []
 -oss = [
 -    "opendal/services-oss",
--    "reqsign",
+-    "opendal-layer-logging",
+-    "opendal-http-transport-reqwest",
 -    "reqwest",
 -]
 -redis = [
 -    "url",
 -    "opendal/services-redis",
+-    "opendal-layer-logging",
+-    "opendal-layer-timeout",
+-]
+-reqwest = [
+-    "dep:reqwest",
+-    "dep:webpki-root-certs",
 -]
 -s3 = [
 -    "opendal/services-s3",
--    "reqsign",
+-    "opendal-layer-logging",
+-    "opendal-http-transport-reqwest",
 -    "reqwest",
 -]
++oss = []
++redis = []
++s3 = []
  unstable = []
 -vendored-openssl = [
 -    "openssl?/vendored",
@@ -87,12 +126,15 @@ index ce3ec7f..fb2c9c8 100644
 -]
 -webdav = [
 -    "opendal/services-webdav",
+-    "opendal-layer-logging",
+-    "opendal-http-transport-reqwest",
 -    "reqwest",
 -]
++webdav = []
  
  [lib]
  name = "sccache"
-@@ -133,11 +54,6 @@
+@@ -152,11 +63,6 @@ path = "src/lib.rs"
  name = "sccache"
  path = "src/main.rs"
  
@@ -104,7 +146,7 @@ index ce3ec7f..fb2c9c8 100644
  [[test]]
  name = "cache_hit_rate"
  path = "tests/cache_hit_rate.rs"
-@@ -229,12 +145,6 @@
+@@ -262,12 +168,6 @@ version = "0.11"
  [dependencies.filetime]
  version = "0.2"
  
@@ -117,7 +159,7 @@ index ce3ec7f..fb2c9c8 100644
  [dependencies.fs-err]
  version = "3"
  
-@@ -249,37 +159,12 @@
+@@ -282,37 +182,12 @@ default-features = false
  [dependencies.http]
  version = "1.0"
  
@@ -155,7 +197,7 @@ index ce3ec7f..fb2c9c8 100644
  [dependencies.libc]
  version = "0.2.153"
  
-@@ -298,60 +183,18 @@
+@@ -331,67 +206,15 @@ version = "0.9.4"
  [dependencies.mime]
  version = "0.3"
  
@@ -170,16 +212,25 @@ index ce3ec7f..fb2c9c8 100644
 -]
 -optional = true
 -
- [dependencies.number_prefix]
- version = "0.4"
- 
  [dependencies.object]
- version = "0.37"
+ version = "0.40"
  
 -[dependencies.opendal]
--version = "0.55.0"
+-version = "0.58.1"
 -optional = true
 -default-features = false
+-
+-[dependencies.opendal-http-transport-reqwest]
+-version = "0.58.1"
+-optional = true
+-
+-[dependencies.opendal-layer-logging]
+-version = "0.58.1"
+-optional = true
+-
+-[dependencies.opendal-layer-timeout]
+-version = "0.58.1"
+-optional = true
 -
 -[dependencies.openssl]
 -version = "0.10.75"
@@ -191,19 +242,17 @@ index ce3ec7f..fb2c9c8 100644
  [dependencies.regex]
  version = "1.10.3"
  
--[dependencies.reqsign]
--version = "0.18.0"
+-[dependencies.reqsign-google]
+-version = "3.2"
 -optional = true
 -
 -[dependencies.reqwest]
--version = "0.12"
+-version = "0.13"
 -features = [
 -    "json",
 -    "blocking",
 -    "stream",
--    "rustls-tls",
--    "rustls-tls-native-roots",
--    "trust-dns",
+-    "rustls",
 -]
 -optional = true
 -
@@ -216,20 +265,17 @@ index ce3ec7f..fb2c9c8 100644
  [dependencies.semver]
  version = "1.0"
  
-@@ -360,11 +203,7 @@
- features = ["derive"]
- 
+@@ -402,20 +225,12 @@ features = ["derive"]
  [dependencies.serde_json]
--version = ">=1.0, <1.0.147"
--
+ version = "1.0"
+ 
 -[dependencies.sha2]
 -version = "0.10.8"
 -optional = true
-+version = "1.0"
- 
+-
  [dependencies.shlex]
- version = "1.3.0"
-@@ -372,10 +211,6 @@
+ version = "2.0.1"
+ 
  [dependencies.strip-ansi-escapes]
  version = "0.2"
  
@@ -238,11 +284,11 @@ index ce3ec7f..fb2c9c8 100644
 -optional = true
 -
  [dependencies.tar]
- version = "0.4.40"
+ version = "0.4.45"
  
-@@ -412,18 +247,10 @@
- [dependencies.typed-path]
- version = "0.12.0"
+@@ -457,25 +272,13 @@ version = "0.13.0"
+ [dependencies.unit-prefix]
+ version = "0.5"
  
 -[dependencies.url]
 -version = "2"
@@ -259,15 +305,22 @@ index ce3ec7f..fb2c9c8 100644
  [dependencies.walkdir]
  version = "2"
  
-@@ -438,41 +265,6 @@
+-[dependencies.webpki-root-certs]
+-version = "1.0.11"
+-optional = true
+-
+ [dependencies.which]
+ version = "8"
+ 
+@@ -486,60 +289,9 @@ default-features = false
  [dependencies.zstd]
  version = "0.13"
  
 -[dev-dependencies.assert_cmd]
--version = "2.0.13"
+-version = "2.1.0"
 -
 -[dev-dependencies.cc]
--version = "1.0"
+-version = "1.9"
 -
 -[dev-dependencies.chrono]
 -version = "0.4.42"
@@ -279,11 +332,18 @@ index ce3ec7f..fb2c9c8 100644
 -[dev-dependencies.filetime]
 -version = "0.2"
 -
+-[dev-dependencies.object]
+-version = "0.40"
+-features = ["write"]
+-
 -[dev-dependencies.predicates]
 -version = "=3.1.0"
 -
 -[dev-dependencies.serial_test]
 -version = "3.1"
+-
+-[dev-dependencies.socket2]
+-version = "0.6"
 -
 -[dev-dependencies.temp-env]
 -version = "0.3.6"
@@ -292,8 +352,20 @@ index ce3ec7f..fb2c9c8 100644
 -version = "3.3.1"
 -
 -[dev-dependencies.thirtyfour]
--version = "0.36"
+-version = "0.38.1"
+-features = [
+-    "reqwest",
+-    "rustls",
+-]
+-default-features = false
 -
+-[dev-dependencies.tokio]
+-version = "1"
+-features = ["test-util"]
+-
+ [build-dependencies.cfg_aliases]
+ version = "0.2.2"
+ 
 -[target.'cfg(not(target_os = "freebsd"))'.dependencies.libmount]
 -version = "0.1.15"
 -optional = true
@@ -301,3 +373,6 @@ index ce3ec7f..fb2c9c8 100644
  [target."cfg(unix)".dependencies.daemonix]
  version = "0.1"
  
+-- 
+2.54.0
+
