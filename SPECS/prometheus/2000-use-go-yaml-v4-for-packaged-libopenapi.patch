@@ -1,0 +1,33 @@
+From d2ca558509fb5c4321b9c0a0e4079095bef77d3d Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 03:19:57 +0800
+Subject: [PATCH] web/api/v1: use go.yaml.in/yaml/v4 for packaged libopenapi
+
+openRuyi currently packages github.com/pb33f/libopenapi at 0.38.7,
+whose model fields use *go.yaml.in/yaml/v4.Node rather than
+*github.com/pb33f/go-yaml.Node.
+
+Switch web/api/v1/openapi_helpers.go back to go.yaml.in/yaml/v4 so
+Prometheus compiles against the packaged libopenapi library.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ web/api/v1/openapi_helpers.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/web/api/v1/openapi_helpers.go b/web/api/v1/openapi_helpers.go
+index 83b95a9..791526c 100644
+--- a/web/api/v1/openapi_helpers.go
++++ b/web/api/v1/openapi_helpers.go
+@@ -17,7 +17,7 @@ import (
+ 	"time"
+ 
+ 	jsoniter "github.com/json-iterator/go"
+-	yaml "github.com/pb33f/go-yaml"
++	yaml "go.yaml.in/yaml/v4"
+ 	"github.com/pb33f/libopenapi/datamodel/high/base"
+ 	v3 "github.com/pb33f/libopenapi/datamodel/high/v3"
+ 	"github.com/pb33f/libopenapi/orderedmap"
+-- 
+2.54.0
+

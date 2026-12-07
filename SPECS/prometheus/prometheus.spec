@@ -1,12 +1,13 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %define _name           prometheus
 %define go_import_path  github.com/prometheus/prometheus
-%define prometheus_version  3.13.1
-%define module_version  0.313.1
+%define prometheus_version  3.16.0
+%define module_version  0.316.0
 # Do not run independent nested modules as part of the Prometheus root module tests.
 %define go_test_exclude_glob %{shrink:
     github.com/prometheus/prometheus/compliance*
@@ -19,13 +20,18 @@ Release:        %autorelease
 Summary:        Monitoring system and time series database
 License:        Apache-2.0
 URL:            https://github.com/prometheus/prometheus
-#!RemoteAsset:  sha256:84109edc0eaa0ade4f9d3b96fa826cd3112a0b2f17262c1f8338a58fb9fc7b52
+#!RemoteAsset:  sha256:2709a3bd43f9d15e0cecfc33ab473d011e2a69ab29265b91398cc1b8561403c0
 Source0:        https://github.com/prometheus/prometheus/archive/v%{prometheus_version}.tar.gz#/%{_name}-%{prometheus_version}.tar.gz
-#!RemoteAsset:  sha256:2194bfbb5d36457df2b8f480037ce89786ee32f03b5ee6ad5597989f14deafb0
+#!RemoteAsset:  sha256:000a45231f6dd22a5703218aad3ee11da125c8a44d1824a27670416c07531001
 Source1:        https://github.com/prometheus/prometheus/releases/download/v%{prometheus_version}/prometheus-web-ui-%{prometheus_version}.tar.gz
 BuildSystem:    golangmodules
 
-BuildRequires:  go >= 1.25
+# Match yaml.Node type of packaged go-github-pb33f-libopenapi 0.38.7 (go.yaml.in/yaml/v4).
+Patch2000:      2000-use-go-yaml-v4-for-packaged-libopenapi.patch
+# Match three-value api/prometheus/v1 signatures of packaged client_golang 1.23.
+Patch2001:      2001-promtool-adapt-for-client-golang-1.23-api.patch
+
+BuildRequires:  go >= 1.26
 BuildRequires:  go-rpm-macros
 BuildRequires:  gzip
 BuildRequires:  go(cloud.google.com/go/auth)
@@ -34,8 +40,8 @@ BuildRequires:  go(cloud.google.com/go/compute/metadata)
 BuildRequires:  go(github.com/Azure/azure-sdk-for-go/sdk/azcore)
 BuildRequires:  go(github.com/Azure/azure-sdk-for-go/sdk/azidentity)
 BuildRequires:  go(github.com/Azure/azure-sdk-for-go/sdk/internal)
-BuildRequires:  go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5)
-BuildRequires:  go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4)
+BuildRequires:  go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8)
+BuildRequires:  go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v8)
 BuildRequires:  go(github.com/AzureAD/microsoft-authentication-library-for-go)
 BuildRequires:  go(github.com/Code-Hex/go-generics-cache)
 BuildRequires:  go(github.com/KimMachineGun/automemlimit)
@@ -180,6 +186,7 @@ BuildRequires:  go(github.com/open-telemetry/opentelemetry-collector-contrib/pkg
 BuildRequires:  go(github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor)
 BuildRequires:  go(github.com/opencontainers/go-digest)
 BuildRequires:  go(github.com/opencontainers/image-spec)
+BuildRequires:  go(github.com/oracle/oci-go-sdk/v65)
 BuildRequires:  go(github.com/outscale/osc-sdk-go/v2)
 BuildRequires:  go(github.com/ovh/go-ovh)
 BuildRequires:  go(github.com/pb33f/jsonpath)
@@ -269,16 +276,6 @@ BuildRequires:  go(sigs.k8s.io/randfill)
 BuildRequires:  go(sigs.k8s.io/structured-merge-diff/v6)
 BuildRequires:  go(sigs.k8s.io/yaml)
 
-%patchlist
-# https://github.com/prometheus/prometheus/pull/19269
-1000-hetzner-remove-retired-datacenter-field.patch
-# https://github.com/prometheus/prometheus/pull/19618
-1001-vultr-support-govultr-3.33.patch
-# Use the automemlimit v1 API provided by the repository package.
-2000-use-automemlimit-v1-Set-API.patch
-# Match the OpenTelemetry schema URL provided by the packaged SDK.
-2001-align-tracing-semconv-with-packaged-otel.patch
-
 %description
 Prometheus is an open-source monitoring system with a dimensional data model,
 flexible query language, and time series database.
@@ -294,8 +291,8 @@ Requires:       go(cloud.google.com/go/compute/metadata)
 Requires:       go(github.com/Azure/azure-sdk-for-go/sdk/azcore)
 Requires:       go(github.com/Azure/azure-sdk-for-go/sdk/azidentity)
 Requires:       go(github.com/Azure/azure-sdk-for-go/sdk/internal)
-Requires:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5)
-Requires:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4)
+Requires:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8)
+Requires:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v8)
 Requires:       go(github.com/AzureAD/microsoft-authentication-library-for-go)
 Requires:       go(github.com/Code-Hex/go-generics-cache)
 Requires:       go(github.com/KimMachineGun/automemlimit)
@@ -440,6 +437,7 @@ Requires:       go(github.com/open-telemetry/opentelemetry-collector-contrib/pkg
 Requires:       go(github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor)
 Requires:       go(github.com/opencontainers/go-digest)
 Requires:       go(github.com/opencontainers/image-spec)
+Requires:       go(github.com/oracle/oci-go-sdk/v65)
 Requires:       go(github.com/outscale/osc-sdk-go/v2)
 Requires:       go(github.com/ovh/go-ovh)
 Requires:       go(github.com/pb33f/jsonpath)
