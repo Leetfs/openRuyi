@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name kvm-bindings
-%global full_version 0.14.1
+%global full_version 0.14.2
 %global pkgname kvm-bindings-0.14
 
 Name:           rust-kvm-bindings-0.14
-Version:        0.14.1
+Version:        0.14.2
 Release:        %autorelease
 Summary:        Rust crate "kvm-bindings"
 License:        Apache-2.0
-URL:            https://github.com/rust-vmm/kvm
-#!RemoteAsset:  sha256:11cf0ca75d59e9d298647c59cf6c5286fa048120caa77972a7a504a0824d234f
+URL:            https://github.com/rust-vmm/rust-vmm
+#!RemoteAsset:  sha256:e3819cba3d5b448587dbed4b186fb61b0a8d02c5eb88846c9463aa514afe61a8
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
