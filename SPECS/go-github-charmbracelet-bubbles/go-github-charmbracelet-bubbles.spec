@@ -7,24 +7,28 @@
 %define go_import_path  github.com/charmbracelet/bubbles
 
 Name:           go-github-charmbracelet-bubbles
-Version:        0.20.0
+Version:        0.21.0
 Release:        %autorelease
 Summary:        TUI components for Bubble Tea
 License:        MIT
 URL:            https://github.com/charmbracelet/bubbles
-#!RemoteAsset:  sha256:e5571e3fa42de49c50f9387d7f0f3491192adaa7b676905d72b5357fbef10883
+#!RemoteAsset:  sha256:e7a5f86c562bb9b23d2af76056ec099b5867d979cc359ef91ed0f6f953380909
 Source0:        https://github.com/charmbracelet/bubbles/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
+
+BuildOption(prep):  -n %{_name}-%{version}
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/MakeNowJust/heredoc)
 BuildRequires:  go(github.com/atotto/clipboard)
+BuildRequires:  go(github.com/aymanbagabas/go-udiff)
 BuildRequires:  go(github.com/charmbracelet/bubbletea)
 BuildRequires:  go(github.com/charmbracelet/harmonica)
 BuildRequires:  go(github.com/charmbracelet/lipgloss)
 BuildRequires:  go(github.com/charmbracelet/x)
+BuildRequires:  go(github.com/charmbracelet/x/exp/golden)
 BuildRequires:  go(github.com/dustin/go-humanize)
 BuildRequires:  go(github.com/lucasb-eyer/go-colorful)
 BuildRequires:  go(github.com/mattn/go-runewidth)
@@ -50,11 +54,6 @@ Requires:       go(github.com/sahilm/fuzzy)
 %description
 bubbles is a set of TUI components for Bubble Tea applications, including
 lists, text inputs, progress bars, and tables.
-
-%prep -a
-# table tests import unpackaged github.com/charmbracelet/x/exp/golden.
-rm -f table/table_test.go
-rm -rf table/testdata
 
 %files
 %doc README.md
