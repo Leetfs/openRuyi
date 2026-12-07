@@ -18,16 +18,17 @@
 # tag (azidentity v1.14.0, 2026-06-15); every Provides below carries the
 # real upstream version of its sub-module.
 #
-# Sub-module versions: Source0..4 are the Prometheus v3.13.1 pins; Source5..6
+# Source0..4 are the Prometheus v3.13.1 pins; Source5..6
 # are MinIO RELEASE.2025-10-15T17-29-55Z pins (azblob and its go.mod
 # armstorage require); Source7..8 are KES 0.24.0 Key Vault dependencies.
 # Source9..10 supply the table and queue clients required by Azure Kusto.
+# Source11..12 add armcompute/v8 and armnetwork/v8 required by Prometheus 3.16.0.
 # Each maps to an upstream git tag "sdk/<module>/v<ver>"
 # in github.com/Azure/azure-sdk-for-go. Maintained by hand; go2spec cannot
 # emit a monorepo multi-module spec.
-%define ver_azcore      1.22.0
-%define ver_azidentity  1.14.0
-%define ver_internal    1.12.0
+%define ver_azcore      1.23.3
+%define ver_azidentity  1.15.0
+%define ver_internal    1.13.0
 %define ver_armcompute  5.7.0
 %define ver_armnetwork  4.3.0
 %define ver_azblob      1.6.1
@@ -36,6 +37,8 @@
 %define ver_kv_internal 1.0.1
 %define ver_aztables    1.4.1
 %define ver_azqueue     1.0.1
+%define ver_armcompute_v8 8.4.0
+%define ver_armnetwork_v8 8.0.0
 
 # Source archive top-level directory names (github archive layout).
 %define dir_azcore      azure-sdk-for-go-sdk-azcore-v%{ver_azcore}
@@ -49,18 +52,20 @@
 %define dir_kv_internal azure-sdk-for-go-sdk-security-keyvault-internal-v%{ver_kv_internal}
 %define dir_aztables    azure-sdk-for-go-sdk-data-aztables-v%{ver_aztables}
 %define dir_azqueue     azure-sdk-for-go-sdk-storage-azqueue-v%{ver_azqueue}
+%define dir_armcompute_v8 azure-sdk-for-go-sdk-resourcemanager-compute-armcompute-v%{ver_armcompute_v8}
+%define dir_armnetwork_v8 azure-sdk-for-go-sdk-resourcemanager-network-armnetwork-v%{ver_armnetwork_v8}
 
 Name:           go-github-azure-azure-sdk-for-go
-Version:        20260615
+Version:        20261006
 Release:        %autorelease
 Summary:        Azure SDK for Go (core, identity, ARM, storage, Key Vault)
 License:        MIT
 URL:            https://github.com/Azure/azure-sdk-for-go
-#!RemoteAsset:  sha256:51b956194c3ef970ac2b2e16c05ee8c44f8cff6ba41428528322d8802630b903
+#!RemoteAsset:  sha256:2565a8fad86f775f01368fc326ae3c4451ca3a541f566ec2781818ef95e53671
 Source0:        https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/azcore/v%{ver_azcore}.tar.gz#/%{_name}-azcore-%{ver_azcore}.tar.gz
-#!RemoteAsset:  sha256:deb3089903e969f1258bfb3bbed1b612d3c7e75271d444b7ae92bd63638994fb
+#!RemoteAsset:  sha256:d538a082bef559fd4f3260b833579a7d2fb18e19e5fbe26d80b31991c70977a7
 Source1:        https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/azidentity/v%{ver_azidentity}.tar.gz#/%{_name}-azidentity-%{ver_azidentity}.tar.gz
-#!RemoteAsset:  sha256:f41ea792bf28ea6712bb5c24045db49c5a935675d7ac96f935937e7b8aaf7f58
+#!RemoteAsset:  sha256:32e1e01b6e79461a3a4ac1b717681723befc5c1c4d0ae17da7076583d7dcb793
 Source2:        https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/internal/v%{ver_internal}.tar.gz#/%{_name}-internal-%{ver_internal}.tar.gz
 #!RemoteAsset:  sha256:501e12439c6ada29083a2ba4b61c06392190c1265ecad93435e575ef6bbcb8a1
 Source3:        https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/resourcemanager/compute/armcompute/v%{ver_armcompute}.tar.gz#/%{_name}-armcompute-%{ver_armcompute}.tar.gz
@@ -78,6 +83,10 @@ Source8:        https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/
 Source9:        https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/data/aztables/v%{ver_aztables}.tar.gz#/%{_name}-aztables-%{ver_aztables}.tar.gz
 #!RemoteAsset:  sha256:5400e1ee01ad0fa76dac0bdc5ef33298024e092cdeab15aad8a691526dbf1884
 Source10:       https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/storage/azqueue/v%{ver_azqueue}.tar.gz#/%{_name}-azqueue-%{ver_azqueue}.tar.gz
+#!RemoteAsset:  sha256:1cccad44f372e7c399d31fbfcaed5defc132f9fb8944f89a83e9a43da10ef88e
+Source11:       https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/resourcemanager/compute/armcompute/v%{ver_armcompute_v8}.tar.gz#/%{_name}-armcompute-%{ver_armcompute_v8}.tar.gz
+#!RemoteAsset:  sha256:81758f82fc73f3bcb25f8a9cf6b0cec5a1bcb3adfb91fe8978555ce5e87377ac
+Source12:       https://github.com/Azure/azure-sdk-for-go/archive/refs/tags/sdk/resourcemanager/network/armnetwork/v%{ver_armnetwork_v8}.tar.gz#/%{_name}-armnetwork-%{ver_armnetwork_v8}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
@@ -133,8 +142,12 @@ Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/internal/temporal) = %{
 Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/internal/uuid) = %{ver_internal}
 # armcompute v%{ver_armcompute}
 Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v5) = %{ver_armcompute}
+# armcompute v%{ver_armcompute_v8}
+Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8) = %{ver_armcompute_v8}
 # armnetwork v%{ver_armnetwork}
 Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v4) = %{ver_armnetwork}
+# armnetwork v%{ver_armnetwork_v8}
+Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v8) = %{ver_armnetwork_v8}
 # azblob v%{ver_azblob}
 Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/storage/azblob) = %{ver_azblob}
 Provides:       go(github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/appendblob) = %{ver_azblob}
@@ -181,6 +194,8 @@ Each sub-module is installed under its GOPATH import path.
 %setup -q -D -T -a 8
 %setup -q -D -T -a 9
 %setup -q -D -T -a 10
+%setup -q -D -T -a 11
+%setup -q -D -T -a 12
 %patch -P 2000 -p1 -d %{dir_azidentity}
 %patch -P 2001 -p1 -d %{dir_azsecrets}
 # azidentity/cache is an independently versioned optional module. Prometheus
@@ -192,8 +207,14 @@ rm -f %{dir_azidentity}/sdk/azidentity/example_persistent_cache_*_test.go
 # module and real Azure credentials; neither is part of the reusable clients.
 find %{dir_armcompute}/sdk/resourcemanager/compute/armcompute \
     -name '*_live_test.go' -delete
+find %{dir_armcompute_v8}/sdk/resourcemanager/compute/armcompute \
+    -name '*_live_test.go' -delete
+rm -f %{dir_armcompute_v8}/sdk/resourcemanager/compute/armcompute/utils_test.go
 find %{dir_armnetwork}/sdk/resourcemanager/network/armnetwork \
     -name '*_live_test.go' -delete
+find %{dir_armnetwork_v8}/sdk/resourcemanager/network/armnetwork \
+    -name '*_live_test.go' -delete
+rm -f %{dir_armnetwork_v8}/sdk/resourcemanager/network/armnetwork/utils_test.go
 find %{dir_armstorage}/sdk/resourcemanager/storage/armstorage \
     -name '*_live_test.go' -delete
 rm -f %{dir_armstorage}/sdk/resourcemanager/storage/armstorage/utils_test.go
@@ -214,9 +235,13 @@ cp -a %{dir_internal}/sdk/internal     %{buildroot}%{go_sys_gopath}/%{go_import_
 install -d %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/resourcemanager/compute/armcompute
 cp -a %{dir_armcompute}/sdk/resourcemanager/compute/armcompute/. \
       %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/resourcemanager/compute/armcompute/v5
+cp -a %{dir_armcompute_v8}/sdk/resourcemanager/compute/armcompute/. \
+      %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/resourcemanager/compute/armcompute/v8
 install -d %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/resourcemanager/network/armnetwork
 cp -a %{dir_armnetwork}/sdk/resourcemanager/network/armnetwork/. \
       %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/resourcemanager/network/armnetwork/v4
+cp -a %{dir_armnetwork_v8}/sdk/resourcemanager/network/armnetwork/. \
+      %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/resourcemanager/network/armnetwork/v8
 install -d %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/storage
 cp -a %{dir_azblob}/sdk/storage/azblob \
       %{buildroot}%{go_sys_gopath}/%{go_import_path}/sdk/storage/azblob
@@ -243,7 +268,9 @@ for mod in \
     sdk/azidentity \
     sdk/internal \
     sdk/resourcemanager/compute/armcompute/v5 \
+    sdk/resourcemanager/compute/armcompute/v8 \
     sdk/resourcemanager/network/armnetwork/v4 \
+    sdk/resourcemanager/network/armnetwork/v8 \
     sdk/resourcemanager/storage/armstorage \
     sdk/storage/azblob \
     sdk/security/keyvault/azsecrets \
@@ -260,7 +287,9 @@ for mod in \
     sdk/azidentity \
     sdk/internal \
     sdk/resourcemanager/compute/armcompute/v5 \
+    sdk/resourcemanager/compute/armcompute/v8 \
     sdk/resourcemanager/network/armnetwork/v4 \
+    sdk/resourcemanager/network/armnetwork/v8 \
     sdk/resourcemanager/storage/armstorage \
     sdk/storage/azblob \
     sdk/data/aztables \
