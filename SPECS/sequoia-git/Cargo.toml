@@ -11,9 +11,9 @@
 
 [package]
 edition = "2021"
-rust-version = "1.85"
+rust-version = "1.87"
 name = "sequoia-git"
-version = "0.6.0"
+version = "0.6.1"
 authors = [
     "Neal H. Walfield <neal@sequoia-pgp.org>",
     "Justus Winter <justus@sequoia-pgp.org>",
@@ -123,10 +123,10 @@ features = [
 ]
 
 [dependencies.dirs]
-version = ">=5, <7"
+version = ">=5, <8"
 
 [dependencies.git2]
-version = ">=0.19, <0.21"
+version = "0.21"
 default-features = false
 
 [dependencies.once_cell]
@@ -140,7 +140,7 @@ default-features = false
 version = "0.1"
 
 [dependencies.sequoia-net]
-version = "0.30"
+version = "0.32"
 
 [dependencies.sequoia-openpgp]
 version = "2"
@@ -184,14 +184,8 @@ features = [
 [build-dependencies.clap_complete]
 version = "4"
 
-[build-dependencies.clap_mangen]
-version = ">=0.2, <0.4"
-
 [build-dependencies.dirs]
 version = ">=5, <7"
-
-[build-dependencies.roff]
-version = ">=0.2, <2"
 
 [build-dependencies.sequoia-directories]
 version = "0.1"
