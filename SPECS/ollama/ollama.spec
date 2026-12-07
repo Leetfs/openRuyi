@@ -11,7 +11,7 @@
 %define _name           ollama
 %define go_import_path  github.com/ollama/ollama
 %define _vpath_srcdir %{_builddir}/go/src/%{go_import_path}
-%define llama_cpp_commit f174553e1621c6a22a64e7bfcbb58d3a5c49e6fb
+%define llama_cpp_commit 59b716523f1ba73be12a9f0f51eb4c072b7fa523
 
 # Keep bundled ggml, llama and mtmd libraries private.
 # Their dependencies are satisfied by the libraries installed with Ollama.
@@ -19,17 +19,17 @@
 %global __requires_exclude ^lib(ggml|llama|mtmd).*\\.so(\\..*)?
 
 Name:           ollama
-Version:        0.40.7
+Version:        0.40.21
 Release:        %autorelease
 Summary:        Run large language models locally
 License:        MIT
 URL:            https://ollama.com/
 VCS:            git:https://github.com/ollama/ollama
-#!RemoteAsset:  sha256:9db79f02285556ace3f724c1609e6fbf3d17a9812049400f22567ced591b2c16
+#!RemoteAsset:  sha256:6c76a1a8cdcfd4217c7dfe2dca2435ea91b76bb8c22b75860e15aab05d9f9677
 Source0:        https://github.com/ollama/ollama/archive/refs/tags/v%{version}.tar.gz
 Source1:        ollama.service
 Source2:        ollama.sysusers
-#!RemoteAsset:  sha256:1bafb9a13f3c6f7a6bdf6cac3d5ef3789c661a0753ed743e62686837dcef16ed
+#!RemoteAsset:  sha256:2381af022e4637fdc6ae70826ced76b6f2b0fa109c9206c7c60e7cbb8a460bbe
 Source3:        https://github.com/ggml-org/llama.cpp/archive/%{llama_cpp_commit}.tar.gz#/llama.cpp-%{llama_cpp_commit}.tar.gz
 BuildSystem:    cmake
 
@@ -62,6 +62,7 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  go(github.com/agnivade/levenshtein)
 BuildRequires:  go(github.com/charmbracelet/bubbletea)
 BuildRequires:  go(github.com/charmbracelet/lipgloss)
+BuildRequires:  go(github.com/charmbracelet/x/ansi)
 BuildRequires:  go(github.com/containerd/console)
 BuildRequires:  go(github.com/d4l3k/go-bfloat16)
 BuildRequires:  go(github.com/emirpasic/gods/v2)
