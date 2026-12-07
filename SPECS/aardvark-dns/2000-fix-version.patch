@@ -1,13 +1,28 @@
+From 6c4e5dcb5c114c900ab9b8f68db40218a1eb66ba Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 03:52:42 +0800
+Subject: [PATCH] Relax clap dependency version requirement
+
+Allow building against any compatible clap 4.x release in openRuyi.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ Cargo.toml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/Cargo.toml b/Cargo.toml
-index 2637acf..d3c090f 100644
+index c19b7a0..5e6e171 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -23,7 +23,7 @@ platforms = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "powerpc64
  # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
  
  [dependencies]
--clap = { version = "~4.5.51", features = ["derive"] }
-+clap = { version = "4.5.51", features = ["derive"] }
+-clap = { version = "~4.6.5", features = ["derive"] }
++clap = { version = "4.6.5", features = ["derive"] }
  syslog = "^7.0.0"
- log = "0.4.28"
- hickory-server = "0.25.2"
+ log = "0.4.33"
+ hickory-server = "0.26.1"
+-- 
+2.54.0
+
