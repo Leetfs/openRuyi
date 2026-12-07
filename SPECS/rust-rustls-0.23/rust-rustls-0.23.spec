@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name rustls
-%global full_version 0.23.37
+%global full_version 0.23.48
 %global pkgname rustls-0.23
 
 Name:           rust-rustls-0.23
-Version:        0.23.37
+Version:        0.23.48
 Release:        %autorelease
 Summary:        Rust crate "rustls"
 License:        Apache-2.0 OR ISC OR MIT
 URL:            https://github.com/rustls/rustls
-#!RemoteAsset:  sha256:758025cb5fccfd3bc2fd74708fd4682be41d99e5dff73c377c0646c6012c73a4
+#!RemoteAsset:  sha256:86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -24,9 +24,10 @@ Requires:       crate(once-cell-1/alloc) >= 1.16.0
 Requires:       crate(once-cell-1/race) >= 1.16.0
 Requires:       crate(rustls-pki-types-1/alloc) >= 1.12.0
 Requires:       crate(rustls-pki-types-1/default) >= 1.12.0
-Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.5
+Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.14
 Requires:       crate(subtle-2) >= 2.5.0
 Requires:       crate(zeroize-1/default) >= 1.8.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/custom-provider) = %{version}
 Provides:       crate(%{pkgname}/tls12) = %{version}
@@ -37,11 +38,11 @@ Source code for takopackized Rust crate "rustls"
 %package     -n %{name}+aws-lc-rs
 Summary:        Modern TLS library written in Rust - feature "aws_lc_rs" and 1 more
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(aws-lc-rs-1) >= 1.14.0
-Requires:       crate(aws-lc-rs-1/aws-lc-sys) >= 1.14.0
-Requires:       crate(aws-lc-rs-1/prebuilt-nasm) >= 1.14.0
-Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.5
-Requires:       crate(rustls-webpki-0.103/aws-lc-rs) >= 0.103.5
+Requires:       crate(aws-lc-rs-1) >= 1.18.0
+Requires:       crate(aws-lc-rs-1/aws-lc-sys) >= 1.18.0
+Requires:       crate(aws-lc-rs-1/prebuilt-nasm) >= 1.18.0
+Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.14
+Requires:       crate(rustls-webpki-0.103/aws-lc-rs) >= 0.103.14
 Provides:       crate(%{pkgname}/aws-lc-rs) = %{version}
 Provides:       crate(%{pkgname}/prefer-post-quantum) = %{version}
 
@@ -78,9 +79,9 @@ This metapackage enables feature "default" for the Rust rustls crate, by pulling
 Summary:        Modern TLS library written in Rust - feature "fips"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/aws-lc-rs) = %{version}
-Requires:       crate(aws-lc-rs-1/fips) >= 1.14.0
-Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.5
-Requires:       crate(rustls-webpki-0.103/aws-lc-rs-fips) >= 0.103.5
+Requires:       crate(aws-lc-rs-1/fips) >= 1.18.0
+Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.14
+Requires:       crate(rustls-webpki-0.103/aws-lc-rs-fips) >= 0.103.14
 Provides:       crate(%{pkgname}/fips) = %{version}
 
 %description -n %{name}+fips
@@ -122,8 +123,8 @@ This metapackage enables feature "read_buf" for the Rust rustls crate, by pullin
 Summary:        Modern TLS library written in Rust - feature "ring"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(ring-0.17/default) >= 0.17.0
-Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.5
-Requires:       crate(rustls-webpki-0.103/ring) >= 0.103.5
+Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.14
+Requires:       crate(rustls-webpki-0.103/ring) >= 0.103.14
 Provides:       crate(%{pkgname}/ring) = %{version}
 
 %description -n %{name}+ring
@@ -146,8 +147,8 @@ Requires:       crate(once-cell-1/race) >= 1.16.0
 Requires:       crate(once-cell-1/std) >= 1.16.0
 Requires:       crate(rustls-pki-types-1/alloc) >= 1.12.0
 Requires:       crate(rustls-pki-types-1/std) >= 1.12.0
-Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.5
-Requires:       crate(rustls-webpki-0.103/std) >= 0.103.5
+Requires:       crate(rustls-webpki-0.103/alloc) >= 0.103.14
+Requires:       crate(rustls-webpki-0.103/std) >= 0.103.14
 Provides:       crate(%{pkgname}/std) = %{version}
 
 %description -n %{name}+std
