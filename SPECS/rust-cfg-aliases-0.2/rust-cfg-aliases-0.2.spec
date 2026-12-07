@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name cfg_aliases
-%global full_version 0.2.1
+%global full_version 0.2.2
 %global pkgname cfg-aliases-0.2
 
 Name:           rust-cfg-aliases-0.2
-Version:        0.2.1
+Version:        0.2.2
 Release:        %autorelease
 Summary:        Rust crate "cfg_aliases"
 License:        MIT
 URL:            https://github.com/katharostech/cfg_aliases
-#!RemoteAsset:  sha256:613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724
+#!RemoteAsset:  sha256:f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
