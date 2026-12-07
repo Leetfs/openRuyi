@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name clap_complete
-%global full_version 4.6.6
+%global full_version 4.6.9
 %global pkgname clap-complete-4
 
 Name:           rust-clap-complete-4
-Version:        4.6.6
+Version:        4.6.9
 Release:        %autorelease
 Summary:        Rust crate "clap_complete"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/clap-rs/clap
-#!RemoteAsset:  sha256:97bf4965940c2382204c0ded6dd3dd48c0c4e872f1e76fb1bf94f45991a2cb6a
+#!RemoteAsset:  sha256:3be2ad0423bdbbb0e25bc89add796f3559706d4a95e1bc98e4d9662a957b6a19
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -45,7 +45,7 @@ Requires:       crate(clap-4/std) >= 4.5.20
 Requires:       crate(clap-4/unstable-ext) >= 4.5.20
 Requires:       crate(clap-lex-1/default) >= 1.0.0
 Requires:       crate(is-executable-1/default) >= 1.0.5
-Requires:       crate(shlex-1/default) >= 1.3.0
+Requires:       crate(shlex-2/default) >= 2.0.0
 Provides:       crate(%{pkgname}/unstable-doc) = %{version}
 Provides:       crate(%{pkgname}/unstable-dynamic) = %{version}
 
