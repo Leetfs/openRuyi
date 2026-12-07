@@ -11,9 +11,9 @@
 
 [package]
 edition = "2024"
-rust-version = "1.86"
+rust-version = "1.95"
 name = "cargo-credential"
-version = "0.4.9"
+version = "0.4.11"
 build = false
 autolib = false
 autobins = false
@@ -21,7 +21,6 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "A library to assist writing Cargo credential helpers."
-homepage = "https://github.com/rust-lang/cargo"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/rust-lang/cargo"
@@ -44,20 +43,20 @@ name = "examples"
 path = "tests/examples.rs"
 
 [dependencies.anyhow]
-version = "1.0.98"
+version = "1.0.102"
 
 [dependencies.serde]
-version = "1.0.219"
+version = "1.0.228"
 features = ["derive"]
 
 [dependencies.serde_json]
-version = "1.0.140"
+version = "1.0.149"
 
 [dependencies.thiserror]
-version = "2.0.12"
+version = "2.0.18"
 
 [dependencies.time]
-version = "0.3.41"
+version = "0.3.47"
 features = [
     "parsing",
     "formatting",
@@ -65,7 +64,7 @@ features = [
 ]
 
 [dev-dependencies.snapbox]
-version = "0.6.21"
+version = "1.2.0"
 features = [
     "diff",
     "dir",
@@ -76,10 +75,10 @@ features = [
 ]
 
 [target."cfg(unix)".dependencies.libc]
-version = "0.2.174"
+version = "0.2.184"
 
 [target."cfg(windows)".dependencies.windows-sys]
-version = "0.60"
+version = "0.61"
 features = [
     "Win32_System_Console",
     "Win32_Foundation",
@@ -88,6 +87,7 @@ features = [
 [lints.clippy]
 dbg_macro = "warn"
 disallowed_methods = "warn"
+disallowed_types = "warn"
 print_stderr = "warn"
 print_stdout = "warn"
 self_named_module_files = "warn"
