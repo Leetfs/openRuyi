@@ -5,7 +5,7 @@ default-members = [ "yazi-fm", "yazi-cli" ]
 
 [workspace.package]
 edition      = "2024"
-version      = "26.5.6"
+version      = "26.9.1"
 license      = "MIT"
 authors      = [ "sxyazi <sxyazi@gmail.com>" ]
 homepage     = "https://yazi-rs.github.io"
@@ -35,51 +35,62 @@ lto           = false
 debug = false
 
 [workspace.dependencies]
-ansi-to-tui         = "8.0.1"
-anyhow              = "1.0.102"
-arc-swap            = { version = "1.9.1", features = [ "serde" ] }
-base64              = "0.22.1"
-bitflags            = { version = "2.11.1", features = [ "serde" ] }
-chrono              = "0.4.44"
-clap                = { version = "4.6.1", features = [ "derive" ] }
-core-foundation-sys = "0.8.7"
-crossterm           = { version = "0.29.0", features = [ "event-stream" ] }
-dirs                = "6.0.0"
-dyn-clone           = "1.0.20"
-either              = { version = "1.15.0" }
-foldhash            = "0.2.0"
-futures             = "0.3.32"
-globset             = "0.4.18"
-hashbrown           = { version = "0.17.0", features = [ "serde" ] }
-indexmap            = { version = "2.14.0", features = [ "serde" ] }
-libc                = "0.2.186"
-lru                 = "0.18.0"
-mlua                = { version = "0.11.6", features = [ "anyhow", "async", "error-send", "lua55", "macros", "serde" ] }
-objc2               = "0.6.4"
-ordered-float       = { version = "5.3.0", features = [ "serde" ] }
-parking_lot         = "0.12.5"
-paste               = "1.0.15"
-percent-encoding    = "2.3.2"
-rand                = { version = "0.10.1", default-features = false, features = [ "std", "sys_rng" ] }
-ratatui             = { version = "0.30.0", features = [ "serde", "unstable-rendered-line-info", "unstable-widget-ref" ] }
-regex               = "1.12.3"
-russh               = { version = "0.60.2", default-features = false, features = [ "ring", "rsa" ] }
-scopeguard          = "1.2.0"
-serde               = { version = "1.0.228", features = [ "derive" ] }
-serde_json          = "1.0.149"
-serde_with          = "3.19.0"
-strum               = { version = "0.28.0", features = [ "derive" ] }
-syntect             = { version = "5.3.0", default-features = false, features = [ "parsing", "plist-load", "regex-onig" ] }
-thiserror           = "2.0.18"
-tokio               = { version = "1.52.2", features = [ "full" ] }
-tokio-stream        = "0.1.18"
-tokio-util          = "0.7.18"
-toml                = { version = "1.1.2" }
-tracing             = { version = "0.1.44", features = [ "max_level_debug", "release_max_level_debug" ] }
-twox-hash           = { version = "2.1.2", default-features = false, features = [ "std", "random", "xxhash3_128" ] }
-typed-path          = "0.12.3"
-unicode-width       = { version = "0.2.2", default-features = false }
-uzers               = "0.12.2"
+ansi-to-tui           = "8.0.1"
+anyhow                = "1.0.104"
+arc-swap              = { version = "1.9.2", features = [ "serde" ] }
+base64                = "0.23.1"
+bitflags              = { version = "2.13.1", features = [ "serde" ] }
+chrono                = "0.4.45"
+clap                  = { version = "4.6.6", features = [ "derive" ] }
+compact_str           = { version = "0.10.0", features = [ "serde" ] }
+core-foundation-sys   = "0.8.7"
+data-encoding         = "2.11.1"
+dirs                  = "6.0.0"
+dyn-clone             = "1.0.20"
+either                = { version = "1.18.0" }
+foldhash              = "0.2.0"
+futures               = "0.3.34"
+globset               = "0.4.20"
+hashbrown             = { version = "0.17.1", features = [ "serde" ] }
+image                 = { version = "0.25.10", default-features = false, features = [ "bmp", "dds", "exr", "ff", "gif", "hdr", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp" ] }
+indexmap              = { version = "2.14.1", features = [ "serde" ] }
+inventory             = "0.3.24"
+libc                  = "0.2.189"
+log                   = { version = "0.4.34", features = [ "release_max_level_off" ] }
+lru                   = "0.18.3"
+mlua                  = { version = "0.12.1", features = [ "anyhow", "async", "error-send", "lua55", "macros", "serde" ] }
+objc2                 = "0.6.4"
+ordered-float         = { version = "5.5.0", features = [ "serde" ] }
+parking_lot           = "0.12.5"
+paste                 = "1.0.15"
+percent-encoding      = "2.3.2"
+rand                  = { version = "0.10.2", default-features = false, features = [ "std", "sys_rng" ] }
+ratatui-core          = { version = "0.1.2", default-features = false, features = [ "std", "layout-cache", "serde", "underline-color" ] }
+ratatui-widgets       = { version = "0.3.2", default-features = false, features = [ "std", "unstable-rendered-line-info" ] }
+regex                 = "1.13.1"
+regex-syntax          = "0.8.11"
+reqwest               = { version = "0.13.4", default-features = false, features = [ "rustls-no-provider", "stream" ] }
+rustls                = { version = "0.23.43", default-features = false, features = [ "ring", "std" ] }
+rustix                = { version = "1.1.4", default-features = false, features = [ "std", "fs", "mm", "shm", "stdio", "termios", "event" ] }
+russh                 = { version = "0.63.1", default-features = false, features = [ "ring", "rsa" ] }
+scopeguard            = "1.2.0"
+serde                 = { version = "1.0.229", features = [ "derive" ] }
+serde_json            = "1.0.151"
+serde_with            = "3.22.0"
+strum                 = { version = "0.28.0", features = [ "derive" ] }
+syntect               = { version = "5.3.0", default-features = false, features = [ "parsing", "plist-load", "regex-onig" ] }
+thiserror             = "2.0.20"
+tokio                 = { version = "1.53.1", features = [ "full" ] }
+tokio-stream          = "0.1.19"
+tokio-util            = "0.7.19"
+toml                  = { version = "1.1.4" }
+tracing               = { version = "0.1.44", features = [ "max_level_debug", "release_max_level_off" ] }
+tracing-core          = "0.1.36"
+twox-hash             = { version = "2.1.4", default-features = false, features = [ "std", "random", "xxhash3_128" ] }
+typed-path            = "0.12.3"
+unicode-normalization = "0.1.25"
+unicode-width         = { version = "0.2.2", default-features = false }
+uzers                 = "0.12.2"
 
 [workspace.lints.clippy]
 format_push_string   = "warn"

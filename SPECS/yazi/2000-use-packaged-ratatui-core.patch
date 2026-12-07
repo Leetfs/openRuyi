@@ -1,0 +1,27 @@
+From 999b0b0701812e6cff557b92dd9f29cbc2ebfbda Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 03:52:44 +0800
+Subject: [PATCH] Use packaged ratatui-core instead of git patch override
+
+Remove the [patch.crates-io] git override for ratatui-core so offline RPM
+builds resolve ratatui-core from the openRuyi system crate registry.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ Cargo.toml | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/Cargo.toml b/Cargo.toml
+index 8a6aaa2..fa4c2fc 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -102,6 +102,3 @@ module_inception     = "allow"
+ option_map_unit_fn   = "allow"
+ unit_arg             = "allow"
+ use_self             = "warn"
+-
+-[patch.crates-io]
+-ratatui-core = { git = "https://github.com/yazi-rs/ratatui.git", branch = "fix_buffer_diff_wide_cells" }
+-- 
+2.54.0
+
