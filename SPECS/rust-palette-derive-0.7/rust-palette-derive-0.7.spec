@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name palette_derive
-%global full_version 0.7.6
+%global full_version 0.7.7
 %global pkgname palette-derive-0.7
 
 Name:           rust-palette-derive-0.7
-Version:        0.7.6
+Version:        0.7.7
 Release:        %autorelease
 Summary:        Rust crate "palette_derive"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/Ogeon/palette
-#!RemoteAsset:  sha256:f5030daf005bface118c096f510ffb781fc28f9ab6a32ab224d8631be6851d30
+#!RemoteAsset:  sha256:88537020289b719d81be994ccf1bbf4990f477e2f69ee52fe3e45f43a02e56be
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -29,6 +29,7 @@ Requires:       crate(syn-2/extra-traits) >= 2.0.13
 Requires:       crate(syn-2/parsing) >= 2.0.13
 Requires:       crate(syn-2/printing) >= 2.0.13
 Requires:       crate(syn-2/proc-macro) >= 2.0.13
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
