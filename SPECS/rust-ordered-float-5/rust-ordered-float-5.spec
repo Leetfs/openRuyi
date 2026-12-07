@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name ordered-float
-%global full_version 5.3.0
+%global full_version 5.5.1
 %global pkgname ordered-float-5
 
 Name:           rust-ordered-float-5
-Version:        5.3.0
+Version:        5.5.1
 Release:        %autorelease
 Summary:        Rust crate "ordered-float"
 License:        MIT
 URL:            https://github.com/reem/rust-ordered-float
-#!RemoteAsset:  sha256:b7d950ca161dc355eaf28f82b11345ed76c6e1f6eb1f4f4479e0323b9e2fbd0e
+#!RemoteAsset:  sha256:7f59006ce1e204c30956638535b74d317bca99477b9356dfaec54c37f6f600ab
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -21,6 +21,7 @@ BuildSystem:    rustcrates
 BuildRequires:  rust-rpm-macros
 
 Requires:       crate(num-traits-0.2) >= 0.2.9
+
 Provides:       crate(%{pkgname}) = %{version}
 
 %description
@@ -61,6 +62,15 @@ Provides:       crate(%{pkgname}/derive-visitor) = %{version}
 
 %description -n %{name}+derive-visitor
 This metapackage enables feature "derive-visitor" for the Rust ordered-float crate, by pulling in any additional dependencies needed by that feature.
+
+%package     -n %{name}+facet
+Summary:        Wrappers for total ordering on floats - feature "facet"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(facet-0.46/alloc) >= 0.46.5
+Provides:       crate(%{pkgname}/facet) = %{version}
+
+%description -n %{name}+facet
+This metapackage enables feature "facet" for the Rust ordered-float crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+libm
 Summary:        Wrappers for total ordering on floats - feature "libm"
@@ -202,6 +212,15 @@ Provides:       crate(%{pkgname}/schemars) = %{version}
 
 %description -n %{name}+schemars
 This metapackage enables feature "schemars" for the Rust ordered-float crate, by pulling in any additional dependencies needed by that feature.
+
+%package     -n %{name}+schemars1
+Summary:        Wrappers for total ordering on floats - feature "schemars1"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(schemars-1/default) >= 1.2.0
+Provides:       crate(%{pkgname}/schemars1) = %{version}
+
+%description -n %{name}+schemars1
+This metapackage enables feature "schemars1" for the Rust ordered-float crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+serde
 Summary:        Wrappers for total ordering on floats - feature "serde"
