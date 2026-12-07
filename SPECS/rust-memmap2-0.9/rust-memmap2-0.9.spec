@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name memmap2
-%global full_version 0.9.10
+%global full_version 0.9.12
 %global pkgname memmap2-0.9
 
 Name:           rust-memmap2-0.9
-Version:        0.9.10
+Version:        0.9.12
 Release:        %autorelease
 Summary:        Rust crate "memmap2"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/RazrFalcon/memmap2-rs
-#!RemoteAsset:  sha256:714098028fe011992e1c3962653c96b2d578c4b4bce9036e15ff220319b1e0e3
+#!RemoteAsset:  sha256:6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -21,6 +21,7 @@ BuildSystem:    rustcrates
 BuildRequires:  rust-rpm-macros
 
 Requires:       crate(libc-0.2/default) >= 0.2.151
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
