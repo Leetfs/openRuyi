@@ -5,18 +5,23 @@
 
 %define _name           glamour
 %define go_import_path  charm.land/glamour/v2
-%define commit_id       010543cac1a07c9bfd9969e58d683f2ddef4c8f7
 
 Name:           go-charm-glamour-v2
-Version:        2.0.1+git20261128.010543c
+Version:        2.1.0
 Release:        %autorelease
 Summary:        Stylesheet-based Markdown rendering for ANSI terminals (v2)
 License:        MIT
 URL:            https://github.com/charmbracelet/glamour
-#!RemoteAsset:  sha256:aae6d3e6c7984424fb43834d1341b56d1dfeae39c7dd2725dd5db964823ea791
-Source0:        https://github.com/charmbracelet/glamour/archive/%{commit_id}.tar.gz#/%{_name}-%{version}.tar.gz
+#!RemoteAsset:  sha256:0b81d9250fb17612be509c0941f7017902ca610625c760e351036b5eb1584e81
+Source0:        https://github.com/charmbracelet/glamour/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
+
+# Upstream commit providing ansi.ImageCache and glamour.WithImageCache used by glow 3.1.0:
+# https://github.com/charmbracelet/glamour/commit/1dec67b96dcbdcea86b50a26b9662870a5516811
+Patch1000:      1000-feat-share-image-cache-across-renderers.patch
+
+BuildOption(prep):  -n %{_name}-%{version}
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
@@ -35,9 +40,12 @@ BuildRequires:  go(github.com/microcosm-cc/bluemonday)
 BuildRequires:  go(github.com/muesli/reflow)
 BuildRequires:  go(github.com/muesli/termenv)
 BuildRequires:  go(github.com/rivo/uniseg)
+BuildRequires:  go(github.com/srwiley/oksvg)
+BuildRequires:  go(github.com/srwiley/rasterx)
 BuildRequires:  go(github.com/xo/terminfo)
 BuildRequires:  go(github.com/yuin/goldmark)
 BuildRequires:  go(github.com/yuin/goldmark-emoji)
+BuildRequires:  go(golang.org/x/image)
 BuildRequires:  go(golang.org/x/net)
 BuildRequires:  go(golang.org/x/sys)
 BuildRequires:  go(golang.org/x/term)
@@ -59,9 +67,12 @@ Requires:       go(github.com/microcosm-cc/bluemonday)
 Requires:       go(github.com/muesli/reflow)
 Requires:       go(github.com/muesli/termenv)
 Requires:       go(github.com/rivo/uniseg)
+Requires:       go(github.com/srwiley/oksvg)
+Requires:       go(github.com/srwiley/rasterx)
 Requires:       go(github.com/xo/terminfo)
 Requires:       go(github.com/yuin/goldmark)
 Requires:       go(github.com/yuin/goldmark-emoji)
+Requires:       go(golang.org/x/image)
 Requires:       go(golang.org/x/net)
 Requires:       go(golang.org/x/sys)
 Requires:       go(golang.org/x/term)
