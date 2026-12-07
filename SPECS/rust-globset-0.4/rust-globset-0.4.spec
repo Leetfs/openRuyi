@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name globset
-%global full_version 0.4.18
+%global full_version 0.4.22
 %global pkgname globset-0.4
 
 Name:           rust-globset-0.4
-Version:        0.4.18
+Version:        0.4.22
 Release:        %autorelease
 Summary:        Rust crate "globset"
 License:        Unlicense OR MIT
 URL:            https://github.com/BurntSushi/ripgrep/tree/master/crates/globset
-#!RemoteAsset:  sha256:52dfc19153a48bde0cbd630453615c8151bce3a5adfac7a0aebfbf0a1e1f57e3
+#!RemoteAsset:  sha256:71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -22,13 +22,14 @@ BuildRequires:  rust-rpm-macros
 
 Requires:       crate(aho-corasick-1/default) >= 1.1.1
 Requires:       crate(bstr-1/std) >= 1.6.2
-Requires:       crate(regex-automata-0.4/hybrid) >= 0.4.0
-Requires:       crate(regex-automata-0.4/meta) >= 0.4.0
-Requires:       crate(regex-automata-0.4/nfa) >= 0.4.0
-Requires:       crate(regex-automata-0.4/perf) >= 0.4.0
-Requires:       crate(regex-automata-0.4/std) >= 0.4.0
-Requires:       crate(regex-automata-0.4/syntax) >= 0.4.0
+Requires:       crate(regex-automata-0.4/hybrid) >= 0.4.18
+Requires:       crate(regex-automata-0.4/meta) >= 0.4.18
+Requires:       crate(regex-automata-0.4/nfa) >= 0.4.18
+Requires:       crate(regex-automata-0.4/perf) >= 0.4.18
+Requires:       crate(regex-automata-0.4/std) >= 0.4.18
+Requires:       crate(regex-automata-0.4/syntax) >= 0.4.18
 Requires:       crate(regex-syntax-0.8/std) >= 0.8.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/simd-accel) = %{version}
 
