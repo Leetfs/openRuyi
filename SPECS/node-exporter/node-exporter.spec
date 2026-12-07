@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
@@ -7,12 +8,12 @@
 %define go_import_path  github.com/prometheus/node_exporter
 
 Name:           node-exporter
-Version:        1.12.1
+Version:        1.13.1
 Release:        %autorelease
 Summary:        Prometheus exporter for host hardware and operating system metrics
 License:        Apache-2.0
 URL:            https://github.com/prometheus/node_exporter
-#!RemoteAsset:  sha256:a90f1df0fde58d216d4a7d342e64831d2e3257db8084deadbe69754d34b15142
+#!RemoteAsset:  sha256:329f02a71a0bb007e7e700f12ff724b019415730fb60bdf724bf2b28f3d5f223
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 Source1:        node-exporter.service
 Source2:        node-exporter.sysusers
@@ -21,7 +22,7 @@ BuildSystem:    golang
 
 BuildOption(prep):  -n %{_name}-%{version}
 
-BuildRequires:  go >= 1.25
+BuildRequires:  go >= 1.26
 BuildRequires:  go-rpm-macros
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  go(github.com/alecthomas/kingpin/v2)
@@ -44,7 +45,7 @@ BuildRequires:  go(github.com/prometheus/client_golang)
 BuildRequires:  go(github.com/prometheus/client_model)
 BuildRequires:  go(github.com/prometheus/common)
 BuildRequires:  go(github.com/prometheus/exporter-toolkit)
-BuildRequires:  go(github.com/prometheus/procfs)
+BuildRequires:  go(github.com/prometheus/procfs) >= 0.23.0
 BuildRequires:  go(github.com/safchain/ethtool)
 BuildRequires:  go(golang.org/x/sys)
 BuildRequires:  go(howett.net/plist)
