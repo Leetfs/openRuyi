@@ -4,30 +4,38 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name palette
-%global full_version 0.7.6
+%global full_version 0.7.7
 %global pkgname palette-0.7
 
 Name:           rust-palette-0.7
-Version:        0.7.6
+Version:        0.7.7
 Release:        %autorelease
 Summary:        Rust crate "palette"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/Ogeon/palette
-#!RemoteAsset:  sha256:4cbf71184cc5ecc2e4e1baccdb21026c20e5fc3dcf63028a086131b3ab00b6e6
+#!RemoteAsset:  sha256:ddeed8580d347d2abf3dcf06a5f0b3dc020258338526b277847cd4248a70fc64
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
 BuildRequires:  rust-rpm-macros
 
-Requires:       crate(fast-srgb8-1/default) >= 1.0.0
-Requires:       crate(palette-derive-0.7/default) >= 0.7.6
+Requires:       crate(palette-derive-0.7/default) >= 0.7.7
+Requires:       crate(palette-math-0.7) >= 0.7.7
+
 Provides:       crate(%{pkgname}) = %{version}
-Provides:       crate(%{pkgname}/alloc) = %{version}
-Provides:       crate(%{pkgname}/named) = %{version}
 
 %description
 Source code for takopackized Rust crate "palette"
+
+%package     -n %{name}+alloc
+Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "alloc"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(palette-math-0.7/alloc) >= 0.7.7
+Provides:       crate(%{pkgname}/alloc) = %{version}
+
+%description -n %{name}+alloc
+This metapackage enables feature "alloc" for the Rust palette crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+approx
 Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "approx"
@@ -61,7 +69,7 @@ This metapackage enables feature "default" for the Rust palette crate, by pullin
 %package     -n %{name}+find-crate
 Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "find-crate"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(palette-derive-0.7/find-crate) >= 0.7.6
+Requires:       crate(palette-derive-0.7/find-crate) >= 0.7.7
 Provides:       crate(%{pkgname}/find-crate) = %{version}
 
 %description -n %{name}+find-crate
@@ -71,29 +79,24 @@ This metapackage enables feature "find-crate" for the Rust palette crate, by pul
 Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "libm"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(libm-0.2) >= 0.2.1
+Requires:       crate(palette-math-0.7/libm) >= 0.7.7
 Provides:       crate(%{pkgname}/libm) = %{version}
 
 %description -n %{name}+libm
 This metapackage enables feature "libm" for the Rust palette crate, by pulling in any additional dependencies needed by that feature.
 
-%package     -n %{name}+named-from-str
-Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "named_from_str"
-Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(%{pkgname}/named) = %{version}
-Requires:       crate(%{pkgname}/phf) = %{version}
-Provides:       crate(%{pkgname}/named-from-str) = %{version}
-
-%description -n %{name}+named-from-str
-This metapackage enables feature "named_from_str" for the Rust palette crate, by pulling in any additional dependencies needed by that feature.
-
 %package     -n %{name}+phf
-Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "phf"
+Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "phf" and 2 more
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(phf-0.11/macros) >= 0.11.0
+Requires:       crate(phf-0.13) >= 0.13.1
+Provides:       crate(%{pkgname}/named) = %{version}
+Provides:       crate(%{pkgname}/named-from-str) = %{version}
 Provides:       crate(%{pkgname}/phf) = %{version}
 
 %description -n %{name}+phf
 This metapackage enables feature "phf" for the Rust palette crate, by pulling in any additional dependencies needed by that feature.
+
+Additionally, this package also provides the "named", and "named_from_str" features.
 
 %package     -n %{name}+rand
 Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "rand" and 1 more
@@ -110,8 +113,8 @@ Additionally, this package also provides the "random" feature.
 %package     -n %{name}+serde
 Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "serde"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(serde-1/default) >= 1.0.0
-Requires:       crate(serde-1/serde-derive) >= 1.0.0
+Requires:       crate(serde-1/default) >= 1.0.103
+Requires:       crate(serde-1/serde-derive) >= 1.0.103
 Provides:       crate(%{pkgname}/serde) = %{version}
 
 %description -n %{name}+serde
@@ -132,6 +135,7 @@ Summary:        Convert and manage colors with a focus on correctness, flexibili
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/alloc) = %{version}
 Requires:       crate(approx-0.5/std) >= 0.5.0
+Requires:       crate(palette-math-0.7/std) >= 0.7.7
 Provides:       crate(%{pkgname}/std) = %{version}
 
 %description -n %{name}+std
@@ -140,6 +144,7 @@ This metapackage enables feature "std" for the Rust palette crate, by pulling in
 %package     -n %{name}+wide
 Summary:        Convert and manage colors with a focus on correctness, flexibility and ease of use - feature "wide"
 Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(palette-math-0.7/wide) >= 0.7.7
 Requires:       crate(wide-0.7) >= 0.7.3
 Provides:       crate(%{pkgname}/wide) = %{version}
 
