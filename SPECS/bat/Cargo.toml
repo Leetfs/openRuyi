@@ -11,9 +11,9 @@
 
 [package]
 edition = "2021"
-rust-version = "1.87"
+rust-version = "1.88"
 name = "bat"
-version = "0.26.1"
+version = "0.27.0"
 authors = ["David Peter <mail@david-peter.de>"]
 build = "build/main.rs"
 exclude = [
@@ -48,7 +48,7 @@ default = [
     "application",
     "git",
 ]
-git = ["git2"]
+git = ["gix"]
 lessopen = ["execute"]
 minimal-application = [
     "clap",
@@ -64,7 +64,6 @@ paging = [
 ]
 regex-fancy = ["syntect/regex-fancy"]
 regex-onig = ["syntect/regex-onig"]
-vendored-libgit2 = ["git2/vendored-libgit2"]
 
 [lib]
 name = "bat"
@@ -137,14 +136,14 @@ version = "^1.2"
 version = "1.0"
 
 [dependencies.bugreport]
-version = "0.5.0"
+version = "0.6.0"
 optional = true
 
 [dependencies.bytesize]
-version = "1.3.0"
+version = "2.3.1"
 
 [dependencies.clap]
-version = "4.5.46"
+version = "4.6.1"
 features = [
     "wrap_help",
     "cargo",
@@ -156,7 +155,7 @@ version = "0.6.1"
 default-features = false
 
 [dependencies.console]
-version = "0.16.0"
+version = "0.16.2"
 
 [dependencies.content_inspector]
 version = "0.2.4"
@@ -169,14 +168,19 @@ version = "0.11.0"
 optional = true
 
 [dependencies.execute]
-version = "0.2.13"
+version = "0.3.0"
 optional = true
 
 [dependencies.flate2]
 version = "1.1"
 
-[dependencies.git2]
-version = "0.20"
+[dependencies.gix]
+version = "0.90"
+features = [
+    "sha1",
+    "sha256",
+    "blob-diff",
+]
 optional = true
 default-features = false
 
@@ -184,14 +188,14 @@ default-features = false
 version = "0.4"
 
 [dependencies.grep-cli]
-version = "0.1.11"
+version = "0.1.12"
 optional = true
 
 [dependencies.itertools]
 version = "0.14.0"
 
 [dependencies.minus]
-version = "5.6"
+version = "5.7"
 features = [
     "dynamic_output",
     "search",
@@ -199,7 +203,7 @@ features = [
 optional = true
 
 [dependencies.nu-ansi-term]
-version = "0.50.0"
+version = "0.50.3"
 
 [dependencies.once_cell]
 version = "1.20"
@@ -209,7 +213,7 @@ version = "0.5"
 default-features = false
 
 [dependencies.regex]
-version = "1.12.2"
+version = "1.12.3"
 optional = true
 
 [dependencies.semver]
@@ -225,7 +229,7 @@ version = "1.0"
 version = "0.9.28"
 
 [dependencies.shell-words]
-version = "1.1.0"
+version = "1.1.1"
 optional = true
 
 [dependencies.syntect]
@@ -240,10 +244,10 @@ version = "1.0"
 version = "2.0"
 
 [dependencies.unicode-segmentation]
-version = "1.12.0"
+version = "1.13.2"
 
 [dependencies.unicode-width]
-version = "0.2.1"
+version = "0.2.2"
 
 [dependencies.walkdir]
 version = "2.5"
@@ -254,13 +258,13 @@ version = "2.2"
 optional = true
 
 [dev-dependencies.assert_cmd]
-version = "2.0.12"
+version = "2.0.16"
 
 [dev-dependencies.expect-test]
 version = "1.5.0"
 
 [dev-dependencies.predicates]
-version = "3.1.3"
+version = "3.1.4"
 
 [dev-dependencies.serde]
 version = "1.0"
@@ -271,7 +275,7 @@ version = "2.0.0"
 default-features = false
 
 [dev-dependencies.tempfile]
-version = "3.16.0"
+version = "3.27.0"
 
 [dev-dependencies.wait-timeout]
 version = "0.2.1"
@@ -280,7 +284,7 @@ version = "0.2.1"
 version = "1.0.97"
 
 [build-dependencies.clap]
-version = "4.5.46"
+version = "4.6.1"
 features = [
     "wrap_help",
     "cargo",
@@ -288,7 +292,7 @@ features = [
 optional = true
 
 [build-dependencies.indexmap]
-version = "2.8.0"
+version = "2.14.0"
 features = ["serde"]
 
 [build-dependencies.itertools]
@@ -301,13 +305,13 @@ version = "1.20"
 version = "0.2.37"
 
 [build-dependencies.proc-macro2]
-version = "1.0.95"
+version = "1.0.106"
 
 [build-dependencies.quote]
-version = "1.0.40"
+version = "1.0.45"
 
 [build-dependencies.regex]
-version = "1.12.2"
+version = "1.12.3"
 
 [build-dependencies.serde]
 version = "1.0"
@@ -316,7 +320,7 @@ version = "1.0"
 version = "1.0"
 
 [build-dependencies.serde_with]
-version = "3.15.1"
+version = "3.17.0"
 features = ["macros"]
 default-features = false
 
@@ -325,18 +329,21 @@ version = "2.0.104"
 features = ["full"]
 
 [build-dependencies.toml]
-version = "0.9.1"
+version = "1.1.1"
 features = ["preserve_order"]
 
 [build-dependencies.walkdir]
 version = "2.5"
 
 [target.'cfg(target_os = "macos")'.dependencies.plist]
-version = "1.7.0"
+version = "1.9.0"
 
 [target."cfg(unix)".dev-dependencies.nix]
-version = "0.30"
-features = ["term"]
+version = "0.31"
+features = [
+    "poll",
+    "term",
+]
 default-features = false
 
 [profile.release]
