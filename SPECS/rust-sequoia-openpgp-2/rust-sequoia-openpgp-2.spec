@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name sequoia-openpgp
-%global full_version 2.4.2
+%global full_version 2.5.0
 %global pkgname sequoia-openpgp-2
 
 Name:           rust-sequoia-openpgp-2
-Version:        2.4.2
+Version:        2.5.0
 Release:        %autorelease
 Summary:        Rust crate "sequoia-openpgp"
 License:        LGPL-2.0-or-later
 URL:            https://sequoia-pgp.org/
-#!RemoteAsset:  sha256:1460dbd9c736920a78bd450eaa6902304605c493bd2222121849ba01ab8df997
+#!RemoteAsset:  sha256:30c165a7f766466e96b56d9d7dbd94a73261a666943384f36bd95d8b4abda554
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -24,13 +24,14 @@ Requires:       crate(anyhow-1/default) >= 1.0.18
 Requires:       crate(argon2-0.5/default) >= 0.5.0
 Requires:       crate(base64-0.21/default) >= 0.21.0
 Requires:       crate(buffered-reader-1) >= 1.3.0
-Requires:       crate(chrono-0.4/clock) >= 0.4.10
-Requires:       crate(chrono-0.4/std) >= 0.4.10
-Requires:       crate(chrono-0.4/wasmbind) >= 0.4.10
 Requires:       crate(dyn-clone-1/default) >= 1.0.0
 Requires:       crate(getrandom-0.2/default) >= 0.2.0
 Requires:       crate(getrandom-0.2/js) >= 0.2.0
+Requires:       crate(getrandom-0.4/default) >= 0.4.0
+Requires:       crate(getrandom-0.4/wasm-js) >= 0.4.0
 Requires:       crate(idna-1/default) >= 1.0.3
+Requires:       crate(jiff-1/js) >= 1.0.1
+Requires:       crate(jiff-1/std) >= 1.0.1
 Requires:       crate(lalrpop-0.20) >= 0.20.0
 Requires:       crate(lalrpop-util-0.20/default) >= 0.20.0
 Requires:       crate(libc-0.2/default) >= 0.2.66
@@ -191,6 +192,7 @@ Requires:       crate(idea-0.5/default) >= 0.5.0
 Requires:       crate(idea-0.5/zeroize) >= 0.5.0
 Requires:       crate(md-5-0.10/default) >= 0.10.0
 Requires:       crate(md-5-0.10/oid) >= 0.10.0
+Requires:       crate(ml-dsa-0.1/alloc) >= 0.1.1
 Requires:       crate(ml-dsa-0.1/zeroize) >= 0.1.1
 Requires:       crate(ml-kem-0.3/zeroize) >= 0.3.2
 Requires:       crate(num-bigint-dig-0.8) >= 0.8.0

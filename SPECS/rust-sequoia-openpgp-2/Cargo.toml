@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.85"
 name = "sequoia-openpgp"
-version = "2.4.2"
+version = "2.5.0"
 authors = [
     "Igor Matuszewski <igor@sequoia-pgp.org>",
     "Justus Winter <justus@sequoia-pgp.org>",
@@ -151,6 +151,10 @@ path = "src/lib.rs"
 bench = false
 
 [[example]]
+name = "argon"
+path = "examples/argon.rs"
+
+[[example]]
 name = "decrypt-with"
 path = "examples/decrypt-with.rs"
 
@@ -165,6 +169,10 @@ path = "examples/generate-encrypt-decrypt.rs"
 [[example]]
 name = "generate-group-key"
 path = "examples/generate-group-key.rs"
+
+[[example]]
+name = "generate-rsa-test-key"
+path = "examples/generate-rsa-test-key.rs"
 
 [[example]]
 name = "generate-sign-verify"
@@ -386,7 +394,10 @@ default-features = false
 
 [dependencies.ml-dsa]
 version = "0.1.1"
-features = ["zeroize"]
+features = [
+    "alloc",
+    "zeroize",
+]
 optional = true
 default-features = false
 
@@ -518,10 +529,6 @@ default-features = false
 version = "0.8"
 features = ["xxh3"]
 
-[dev-dependencies.criterion]
-version = "0.5"
-features = ["html_reports"]
-
 [dev-dependencies.quickcheck]
 version = "1"
 default-features = false
@@ -538,18 +545,31 @@ version = "7.0"
 version = ">=0.20, <0.24"
 default-features = false
 
-[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies.chrono]
-version = "0.4.10"
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies.getrandom_02]
+version = "0.2"
+features = ["js"]
+package = "getrandom"
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies.getrandom_04]
+version = "0.4"
+features = ["wasm_js"]
+package = "getrandom"
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies.jiff]
+version = "1.0.1"
 features = [
     "std",
-    "wasmbind",
-    "clock",
+    "js",
 ]
 default-features = false
 
-[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies.getrandom]
-version = "0.2"
-features = ["js"]
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies.wasm-bindgen-test]
+version = "0.3"
+package = "wasm-bindgen-test-alias"
+
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies.criterion]
+version = "0.5"
+features = ["html_reports"]
 
 [target."cfg(windows)".dependencies.win-crypto-ng]
 version = "0.5.1"
