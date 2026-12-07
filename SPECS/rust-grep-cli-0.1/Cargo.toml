@@ -10,11 +10,12 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
+edition = "2024"
 name = "grep-cli"
-version = "0.1.11"
+version = "0.1.12"
 authors = ["Andrew Gallant <jamslam@gmail.com>"]
 build = false
+autolib = false
 autobins = false
 autoexamples = false
 autotests = false
@@ -44,7 +45,7 @@ version = "1.6.2"
 features = ["std"]
 
 [dependencies.globset]
-version = "0.4.15"
+version = "0.4.17"
 
 [dependencies.log]
 version = "0.4.20"
