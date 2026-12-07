@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
 # SPDX-FileContributor: tangyihong <yihong.or@isrc.iscas.ac.cn>
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
@@ -8,28 +9,28 @@
 %define go_import_path  github.com/hashicorp/serf
 
 Name:           serf
-Version:        0.10.1
+Version:        0.11.0
 Release:        %autorelease
 Summary:        Service orchestration and membership using a gossip protocol
 License:        MPL-2.0
 URL:            https://github.com/hashicorp/serf
-#!RemoteAsset:  sha256:cd98087010275887e90d0761a3c63c6c1be7fb00f5a827ae57ac4c82e8a55ec5
+#!RemoteAsset:  sha256:9b1705247d0e325d4050b79fb4ef05db899095d20ffbbf72f23161df6fd91143
 Source0:        https://github.com/hashicorp/serf/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildSystem:    golang
 
 BuildOption(prep):  -n %{_name}-%{version}
 
-BuildRequires:  go
+BuildRequires:  go >= 1.26.0
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/armon/circbuf)
-BuildRequires:  go(github.com/armon/go-metrics)
-BuildRequires:  go(github.com/hashicorp/go-msgpack)
+BuildRequires:  go(github.com/go-viper/mapstructure/v2)
+BuildRequires:  go(github.com/hashicorp/cli)
+BuildRequires:  go(github.com/hashicorp/go-metrics)
+BuildRequires:  go(github.com/hashicorp/go-msgpack/v2)
 BuildRequires:  go(github.com/hashicorp/go-syslog)
 BuildRequires:  go(github.com/hashicorp/logutils)
 BuildRequires:  go(github.com/hashicorp/mdns)
 BuildRequires:  go(github.com/hashicorp/memberlist)
-BuildRequires:  go(github.com/mitchellh/cli)
-BuildRequires:  go(github.com/mitchellh/mapstructure)
 BuildRequires:  go(github.com/ryanuber/columnize)
 
 %description
@@ -42,8 +43,8 @@ Summary:        Service orchestration and membership using a gossip protocol (so
 BuildArch:      noarch
 Provides:       go(github.com/hashicorp/serf) = %{version}
 Requires:       go(github.com/armon/circbuf)
-Requires:       go(github.com/armon/go-metrics)
-Requires:       go(github.com/hashicorp/go-msgpack)
+Requires:       go(github.com/hashicorp/go-metrics)
+Requires:       go(github.com/hashicorp/go-msgpack/v2)
 Requires:       go(github.com/hashicorp/memberlist)
 
 %description -n go-github-hashicorp-serf
