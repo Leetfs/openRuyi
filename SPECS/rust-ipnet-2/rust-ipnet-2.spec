@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name ipnet
-%global full_version 2.12.0
+%global full_version 2.12.3
 %global pkgname ipnet-2
 
 Name:           rust-ipnet-2
-Version:        2.12.0
+Version:        2.12.3
 Release:        %autorelease
 Summary:        Rust crate "ipnet"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/krisprice/ipnet
-#!RemoteAsset:  sha256:d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2
+#!RemoteAsset:  sha256:007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -21,6 +21,7 @@ BuildSystem:    rustcrates
 BuildRequires:  rust-rpm-macros
 
 Provides:       crate(%{pkgname}) = %{version}
+Provides:       crate(%{pkgname}/alloc) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 Provides:       crate(%{pkgname}/std) = %{version}
 
