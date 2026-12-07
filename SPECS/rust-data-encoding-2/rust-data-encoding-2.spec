@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name data-encoding
-%global full_version 2.11.0
+%global full_version 2.11.1
 %global pkgname data-encoding-2
 
 Name:           rust-data-encoding-2
-Version:        2.11.0
+Version:        2.11.1
 Release:        %autorelease
 Summary:        Rust crate "data-encoding"
 License:        MIT
 URL:            https://github.com/ia0/data-encoding
-#!RemoteAsset:  sha256:a4ae5f15dda3c708c0ade84bfee31ccab44a3da4f88015ed22f63732abe300c8
+#!RemoteAsset:  sha256:4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
