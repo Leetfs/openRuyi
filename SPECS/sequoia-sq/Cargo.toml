@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.85"
 name = "sequoia-sq"
-version = "1.5.0"
+version = "1.5.1"
 authors = [
     "Azul <azul@sequoia-pgp.org>",
     "Heiko Schaefer <heiko@schaefer.name>",
@@ -70,7 +70,11 @@ crypto-cng = ["sqz/crypto-cng"]
 crypto-nettle = ["sqz/crypto-nettle"]
 crypto-openssl = ["sqz/crypto-openssl"]
 crypto-rust = ["sqz/crypto-rust"]
-default = ["sqz/default"]
+dane-client = ["sqz/dane-client"]
+default = [
+    "sqz/default",
+    "sqz/dane-client",
+]
 subplot = [
     "culpa",
     "subplot-build",
@@ -110,7 +114,7 @@ features = [
 ]
 
 [dependencies.clap_lex]
-version = "0.7"
+version = ">=0.7, <2"
 default-features = false
 
 [dependencies.culpa]
@@ -135,22 +139,11 @@ version = "0.2"
 [dependencies.regex]
 version = "1"
 
-[dependencies.reqwest]
-version = ">=0.12, <0.13"
-features = [
-    "hickory-dns",
-    "stream",
-]
-
 [dependencies.rpassword]
 version = "7.0"
 
-[dependencies.sequoia-net]
-version = "0.30"
-default-features = false
-
 [dependencies.sequoia-openpgp]
-version = "2"
+version = "2.5"
 default-features = false
 
 [dependencies.sequoia-policy-config]
@@ -161,7 +154,7 @@ version = "1.0.137"
 features = ["derive"]
 
 [dependencies.sqz]
-version = "0.1"
+version = "0.2"
 features = [
     "clap",
     "net",
@@ -169,7 +162,7 @@ features = [
 default-features = false
 
 [dependencies.subplotlib]
-version = ">=0.11, <0.13"
+version = ">=0.11, <0.14"
 optional = true
 
 [dependencies.tempfile]
@@ -232,21 +225,17 @@ features = [
 version = "4"
 
 [build-dependencies.clap_lex]
-version = "0.7"
+version = ">=0.7, <2"
 default-features = false
 
 [build-dependencies.dirs]
 version = ">=5, <7"
 
 [build-dependencies.roff]
-version = "0.2.1"
+version = ">=0.2.1, <2"
 
 [build-dependencies.sequoia-man]
 version = "0.3"
-
-[build-dependencies.sequoia-net]
-version = "0.30"
-default-features = false
 
 [build-dependencies.sequoia-openpgp]
 version = "2"
@@ -257,12 +246,15 @@ version = "1.0.137"
 features = ["derive"]
 
 [build-dependencies.sqz]
-version = "0.1"
-features = ["clap"]
+version = "0.2"
+features = [
+    "clap",
+    "net",
+]
 default-features = false
 
 [build-dependencies.subplot-build]
-version = ">=0.11, <0.13"
+version = ">=0.11, <0.14"
 optional = true
 
 [build-dependencies.terminal_size]

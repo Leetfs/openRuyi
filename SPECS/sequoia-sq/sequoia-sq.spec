@@ -5,13 +5,13 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 Name:           sequoia-sq
-Version:        1.5.0
+Version:        1.5.1
 Release:        %autorelease
 Summary:        Command-line tools for OpenPGP
 License:        LGPL-2.0-or-later
 URL:            https://sequoia-pgp.org/
 VCS:            git:https://gitlab.com/sequoia-pgp/sequoia-sq
-#!RemoteAsset:  sha256:43f230abc78a8daec8a06cfc8c1191045b7b210fee5bee50dc3f75bd9f22950e
+#!RemoteAsset:  sha256:4595a9049928871805149af80f27311fa7c735e3dfe53c91f738e04cddf195f1
 Source0:        https://static.crates.io/crates/%{name}/%{version}/download#/%{name}-%{version}.tar.gz
 BuildSystem:    rust
 
@@ -44,21 +44,17 @@ BuildRequires:  crate(futures-util-0.3/default) >= 0.3.0
 BuildRequires:  crate(indicatif-0.18/default) >= 0.18.0
 BuildRequires:  crate(libc-0.2/default) >= 0.2.0
 BuildRequires:  crate(regex-1/default) >= 1.0.0
-BuildRequires:  crate(reqwest-0.12/default) >= 0.12.0
-BuildRequires:  crate(reqwest-0.12/hickory-dns) >= 0.12.0
-BuildRequires:  crate(reqwest-0.12/stream) >= 0.12.0
 BuildRequires:  crate(roff-0.2) >= 0.2.1
 BuildRequires:  crate(rpassword-7/default) >= 7.0.0
 BuildRequires:  crate(sequoia-man-0.3) >= 0.3.0
-BuildRequires:  crate(sequoia-net-0.30) >= 0.30.0
 BuildRequires:  crate(sequoia-openpgp-2) >= 2.0.0
 BuildRequires:  crate(sequoia-policy-config-0.8/default) >= 0.8.0
 BuildRequires:  crate(serde-1) >= 1.0.137
 BuildRequires:  crate(serde-1/default) >= 1.0.137
 BuildRequires:  crate(serde-1/derive) >= 1.0.137
-BuildRequires:  crate(sqz-0.1) >= 0.1.0
-BuildRequires:  crate(sqz-0.1/clap) >= 0.1.0
-BuildRequires:  crate(sqz-0.1/net) >= 0.1.0
+BuildRequires:  crate(sqz-0.2) >= 0.2.0
+BuildRequires:  crate(sqz-0.2/clap) >= 0.2.0
+BuildRequires:  crate(sqz-0.2/net) >= 0.2.0
 BuildRequires:  crate(tempfile-3/default) >= 3.1.0
 BuildRequires:  crate(termcolor-1/default) >= 1.2.0
 BuildRequires:  crate(terminal-size-0.2) >= 0.2.6
@@ -71,6 +67,8 @@ BuildRequires:  crate(tokio-1/default) >= 1.13.1
 BuildRequires:  crate(typenum-1) >= 1.0.0
 BuildRequires:  crate(typenum-1/default) >= 1.0.0
 # Additional dependencies required by OBS builds.
+BuildRequires:  crate(sqz-0.2/default) >= 0.2.0
+BuildRequires:  crate(sqz-0.2/dane-client) >= 0.2.0
 BuildRequires:  crate(culpa-1/default) >= 1.0.2
 BuildRequires:  crate(subplotlib-0.12/default) >= 0.12.0
 BuildRequires:  crate(assert-cmd-2/default) >= 2.0.0
@@ -118,6 +116,9 @@ BuildRequires:  crate(linktime-proc-macro-0.2) >= 0.2.0
 BuildRequires:  crate(zeroize-derive-1) >= 1.4.2
 BuildRequires:  crate(annotate-snippets-0.11) >= 0.11.5
 BuildRequires:  crate(bindgen-0.72/default) >= 0.72.0
+BuildRequires:  crate(openssl-sys-0.9) >= 0.9.117
+BuildRequires:  crate(jni-sys-0.4/default) >= 0.4.1
+BuildRequires:  crate(pkcs8-0.11) >= 0.11.0
 
 Recommends:     gnupg
 Recommends:     sequoia-keystore-server
