@@ -1,0 +1,52 @@
+From 830da279120e405ffa6bf8357350295a2f671649 Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 03:10:05 +0800
+Subject: [PATCH] highlight/lexers: adapt raku lexer for chroma v2.14 regexp2
+ v1 API
+
+openRuyi currently packages github.com/alecthomas/chroma/v2 at 2.14.0,
+where CompiledRule.Regexp has type *github.com/dlclark/regexp2.Regexp
+rather than *github.com/dlclark/regexp2/v2.Regexp.
+
+Switch the embedded raku lexer import to github.com/dlclark/regexp2,
+pass regexp2.None to regexp2.MustCompile, and use match.Index so
+dms-shell compiles against the packaged chroma/v2 library.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ internal/highlight/lexers/raku.go | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/internal/highlight/lexers/raku.go b/internal/highlight/lexers/raku.go
+index e391add..b5e24ef 100644
+--- a/internal/highlight/lexers/raku.go
++++ b/internal/highlight/lexers/raku.go
+@@ -6,7 +6,7 @@ import (
+ 	"strings"
+ 	"unicode/utf8"
+ 
+-	"github.com/dlclark/regexp2/v2"
++	"github.com/dlclark/regexp2"
+ 
+ 	. "github.com/alecthomas/chroma/v2" // nolint
+ )
+@@ -459,6 +459,7 @@ func rakuRules() Rules {
+ 				if tokenClass == rakuPod {
+ 					podRegex = regexp2.MustCompile(
+ 						state.NamedGroups[`ws`] + `=end` + `\s+` + regexp2.Escape(state.NamedGroups[`name`]),
++						regexp2.None,
+ 					)
+ 				} else {
+ 					closingChars = []rune(strings.Repeat(string(closingChar), nChars))
+@@ -477,7 +478,7 @@ func rakuRules() Rules {
+ 						match, err := podRegex.FindRunesMatchStartingAt(text, searchPos+nChars)
+ 						if err == nil {
+ 							closingChars = match.Runes()
+-							nextClosePos = match.RuneIndex
++							nextClosePos = match.Index
+ 						} else {
+ 							nextClosePos = -1
+ 						}
+-- 
+2.54.0
+
