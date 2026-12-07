@@ -4,28 +4,38 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name faster-hex
-%global full_version 0.10.0
+%global full_version 0.10.1
 %global pkgname faster-hex-0.10
 
 Name:           rust-faster-hex-0.10
-Version:        0.10.0
+Version:        0.10.1
 Release:        %autorelease
 Summary:        Rust crate "faster-hex"
 License:        MIT
 URL:            https://github.com/NervosFoundation/faster-hex
-#!RemoteAsset:  sha256:7223ae2d2f179b803433d9c830478527e92b8117eab39460edae7f1614d9fb73
+#!RemoteAsset:  sha256:04839bdf9d8c10f66806fad16b852fc72aab80873aebc3cb69d85b4fa41543ed
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
 BuildRequires:  rust-rpm-macros
 
+Requires:       crate(autocfg-1) >= 1.5.1
 Requires:       crate(heapless-0.8/default) >= 0.8.0
+
 Provides:       crate(%{pkgname}) = %{version}
-Provides:       crate(%{pkgname}/alloc) = %{version}
 
 %description
 Source code for takopackized Rust crate "faster-hex"
+
+%package     -n %{name}+alloc
+Summary:        Fast hex encoding - feature "alloc"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(defmt-0.3/alloc) >= 0.3.0
+Provides:       crate(%{pkgname}/alloc) = %{version}
+
+%description -n %{name}+alloc
+This metapackage enables feature "alloc" for the Rust faster-hex crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+default
 Summary:        Fast hex encoding - feature "default"
@@ -36,6 +46,15 @@ Provides:       crate(%{pkgname}/default) = %{version}
 
 %description -n %{name}+default
 This metapackage enables feature "default" for the Rust faster-hex crate, by pulling in any additional dependencies needed by that feature.
+
+%package     -n %{name}+defmt-03
+Summary:        Fast hex encoding - feature "defmt-03"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(defmt-0.3/default) >= 0.3.0
+Provides:       crate(%{pkgname}/defmt-03) = %{version}
+
+%description -n %{name}+defmt-03
+This metapackage enables feature "defmt-03" for the Rust faster-hex crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+serde
 Summary:        Fast hex encoding - feature "serde"

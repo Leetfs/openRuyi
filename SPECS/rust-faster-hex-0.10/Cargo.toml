@@ -11,16 +11,18 @@
 
 [package]
 edition = "2018"
+rust-version = "1.61.0"
 name = "faster-hex"
-version = "0.10.0"
+version = "0.10.1"
 authors = ["zhangsoledad <787953403@qq.com>"]
-build = false
+build = "build.rs"
 exclude = [
     "afl/*",
     "benches/*",
     "fuzz/*",
     "CHANGELOG.md",
 ]
+autolib = false
 autobins = false
 autoexamples = false
 autotests = false
@@ -36,9 +38,29 @@ keywords = [
 license = "MIT"
 repository = "https://github.com/NervosFoundation/faster-hex"
 
+[features]
+alloc = ["defmt?/alloc"]
+default = [
+    "std",
+    "serde",
+]
+defmt-03 = ["dep:defmt"]
+serde = [
+    "dep:serde",
+    "alloc",
+]
+std = [
+    "alloc",
+    "serde?/std",
+]
+
 [lib]
 name = "faster_hex"
 path = "src/lib.rs"
+
+[dependencies.defmt]
+version = "0.3"
+optional = true
 
 [dependencies.serde]
 version = "1.0"
@@ -67,20 +89,11 @@ features = ["derive"]
 [dev-dependencies.serde_json]
 version = "1.0"
 
-[features]
-alloc = []
-default = [
-    "std",
-    "serde",
-]
-serde = [
-    "dep:serde",
-    "alloc",
-]
-std = [
-    "alloc",
-    "serde?/std",
-]
+[build-dependencies.autocfg]
+version = "1.5.1"
 
 [target.'cfg(not(feature = "alloc"))'.dependencies.heapless]
 version = "0.8"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"
