@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name bon-macros
-%global full_version 3.9.0
+%global full_version 3.9.3
 %global pkgname bon-macros-3
 
 Name:           rust-bon-macros-3
-Version:        3.9.0
+Version:        3.9.3
 Release:        %autorelease
 Summary:        Rust crate "bon-macros"
 License:        MIT OR Apache-2.0
 URL:            https://bon-rs.com/
-#!RemoteAsset:  sha256:d314cc62af2b6b0c65780555abb4d02a03dd3b799cd42419044f0c38d99738c0
+#!RemoteAsset:  sha256:6dee98b0db6a962de883bf5d20362dee4d7ca0d12fe39a7c6c73c844e1cd7c1f
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
