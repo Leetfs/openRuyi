@@ -1,11 +1,29 @@
-From: openRuyi Project Contributors
-Subject: Use the packaged vmm-sys-util 0.15 compatibility series
+From af5a07a0d10cc5dd38f8f112517c05f2c1945d75 Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 14:59:32 +0800
+Subject: [PATCH] Use the packaged vmm-sys-util 0.15 compatibility series
 
 The upstream range spans incompatible crate provider keys. Select 0.15,
 which is within the upstream range and is already packaged by openRuyi.
 
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ Cargo.toml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Cargo.toml b/Cargo.toml
+index dbe0050..c9ab37d 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -45 +45 @@
+@@ -43,7 +43,7 @@ features = ["fam-wrappers"]
+ version = "0.2.39"
+ 
+ [dependencies.vmm-sys-util]
 -version = ">=0.14, <=0.15"
 +version = "0.15"
+ 
+ [dev-dependencies.byteorder]
+ version = "1.2.1"
+-- 
+2.54.0
+

@@ -13,7 +13,7 @@
 edition = "2024"
 rust-version = "1.85"
 name = "kvm-ioctls"
-version = "0.25.0"
+version = "0.25.1"
 authors = ["Amazon Firecracker Team <firecracker-maintainers@amazon.com>"]
 build = "build.rs"
 autolib = false
@@ -25,7 +25,8 @@ description = "Safe wrappers over KVM ioctls"
 readme = "README.md"
 keywords = ["kvm"]
 license = "Apache-2.0 OR MIT"
-repository = "https://github.com/rust-vmm/kvm"
+repository = "https://github.com/rust-vmm/rust-vmm"
+resolver = "2"
 
 [lib]
 name = "kvm_ioctls"
@@ -35,7 +36,7 @@ path = "src/lib.rs"
 version = "2.4.1"
 
 [dependencies.kvm-bindings]
-version = "0.14.1"
+version = "0.14.2"
 features = ["fam-wrappers"]
 
 [dependencies.libc]
