@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
@@ -7,12 +8,12 @@
 %define go_import_path  github.com/jesseduffield/lazygit
 
 Name:           lazygit
-Version:        0.65.0
+Version:        0.67.0
 Release:        %autorelease
 Summary:        Simple terminal UI for git commands
 License:        MIT AND BSD-3-Clause
 URL:            https://github.com/jesseduffield/lazygit
-#!RemoteAsset:  sha256:972151d83d8fdfa5c7c881c34349ba4a38c37b7085667696b85c443d2fca97ed
+#!RemoteAsset:  sha256:759a1dc5163db5ce86dbeff9eb5b9bd9c38304ba65e9e6733af533f1671f07fd
 Source0:        https://github.com/jesseduffield/lazygit/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildSystem:    golang
 BuildOption(build):  -ldflags "-X main.version=%{version} -X main.buildSource=openRuyi"
@@ -30,13 +31,11 @@ BuildRequires:  go(github.com/aybabtme/humanlog)
 BuildRequires:  go(github.com/cli/go-gh/v2)
 BuildRequires:  go(github.com/cloudfoundry/jibber_jabber)
 BuildRequires:  go(github.com/creack/pty)
-BuildRequires:  go(github.com/gdamore/tcell/v3)
 BuildRequires:  go(github.com/go-errors/errors)
 BuildRequires:  go(github.com/gookit/color)
 BuildRequires:  go(github.com/integrii/flaggy)
 BuildRequires:  go(github.com/jesseduffield/generics)
 BuildRequires:  go(github.com/jesseduffield/lazycore)
-BuildRequires:  go(github.com/kardianos/osext)
 BuildRequires:  go(github.com/karimkhaleel/jsonschema)
 BuildRequires:  go(github.com/kyokomi/emoji/v2)
 BuildRequires:  go(github.com/lucasb-eyer/go-colorful)
@@ -52,9 +51,11 @@ BuildRequires:  go(github.com/sirupsen/logrus)
 BuildRequires:  go(github.com/spf13/afero)
 BuildRequires:  go(github.com/spkg/bom)
 BuildRequires:  go(github.com/stefanhaller/git-todo-parser)
+BuildRequires:  go(github.com/stefanhaller/tcell/v3)
 BuildRequires:  go(github.com/stretchr/testify)
 BuildRequires:  go(github.com/xo/terminfo)
 BuildRequires:  go(golang.org/x/exp)
+BuildRequires:  go(golang.org/x/mod)
 BuildRequires:  go(golang.org/x/sync)
 BuildRequires:  go(golang.org/x/sys)
 BuildRequires:  go(gopkg.in/ozeidan/fuzzy-patricia.v3)
@@ -77,13 +78,11 @@ Requires:       go(github.com/aybabtme/humanlog)
 Requires:       go(github.com/cli/go-gh/v2)
 Requires:       go(github.com/cloudfoundry/jibber_jabber)
 Requires:       go(github.com/creack/pty)
-Requires:       go(github.com/gdamore/tcell/v3)
 Requires:       go(github.com/go-errors/errors)
 Requires:       go(github.com/gookit/color)
 Requires:       go(github.com/integrii/flaggy)
 Requires:       go(github.com/jesseduffield/generics)
 Requires:       go(github.com/jesseduffield/lazycore)
-Requires:       go(github.com/kardianos/osext)
 Requires:       go(github.com/karimkhaleel/jsonschema)
 Requires:       go(github.com/kyokomi/emoji/v2)
 Requires:       go(github.com/lucasb-eyer/go-colorful)
@@ -99,8 +98,10 @@ Requires:       go(github.com/sirupsen/logrus)
 Requires:       go(github.com/spf13/afero)
 Requires:       go(github.com/spkg/bom)
 Requires:       go(github.com/stefanhaller/git-todo-parser)
+Requires:       go(github.com/stefanhaller/tcell/v3)
 Requires:       go(github.com/xo/terminfo)
 Requires:       go(golang.org/x/exp)
+Requires:       go(golang.org/x/mod)
 Requires:       go(golang.org/x/sync)
 Requires:       go(golang.org/x/sys)
 Requires:       go(gopkg.in/ozeidan/fuzzy-patricia.v3)
