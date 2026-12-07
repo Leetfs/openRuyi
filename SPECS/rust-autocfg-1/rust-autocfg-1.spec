@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name autocfg
-%global full_version 1.5.0
+%global full_version 1.5.1
 %global pkgname autocfg-1
 
 Name:           rust-autocfg-1
-Version:        1.5.0
+Version:        1.5.1
 Release:        %autorelease
 Summary:        Rust crate "autocfg"
 License:        Apache-2.0 OR MIT
 URL:            https://github.com/cuviper/autocfg
-#!RemoteAsset:  sha256:c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8
+#!RemoteAsset:  sha256:f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
