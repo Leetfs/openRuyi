@@ -11,9 +11,9 @@
 
 [package]
 edition = "2024"
-rust-version = "1.89"
+rust-version = "1.98"
 name = "cargo-credential-wincred"
-version = "0.4.17"
+version = "0.4.26"
 build = false
 autolib = false
 autobins = false
@@ -21,7 +21,6 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "A Cargo credential process that stores tokens with Windows Credential Manager."
-homepage = "https://github.com/rust-lang/cargo"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/rust-lang/cargo"
@@ -32,10 +31,10 @@ name = "cargo_credential_wincred"
 path = "src/lib.rs"
 
 [dependencies.cargo-credential]
-version = "0.4.2"
+version = "0.4.11"
 
 [target."cfg(windows)".dependencies.windows-sys]
-version = "0.60"
+version = "0.61"
 features = [
     "Win32_Foundation",
     "Win32_Security_Credentials",
@@ -44,6 +43,7 @@ features = [
 [lints.clippy]
 dbg_macro = "warn"
 disallowed_methods = "warn"
+disallowed_types = "warn"
 print_stderr = "warn"
 print_stdout = "warn"
 self_named_module_files = "warn"
