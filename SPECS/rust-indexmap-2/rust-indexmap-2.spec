@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name indexmap
-%global full_version 2.14.0
+%global full_version 2.14.2
 %global pkgname indexmap-2
 
 Name:           rust-indexmap-2
-Version:        2.14.0
+Version:        2.14.2
 Release:        %autorelease
 Summary:        Rust crate "indexmap"
 License:        Apache-2.0 OR MIT
 URL:            https://github.com/indexmap-rs/indexmap
-#!RemoteAsset:  sha256:d466e9454f08e4a911e14806c24e16fba1b4c121d1ea474396f396069cf949d9
+#!RemoteAsset:  sha256:cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -22,6 +22,7 @@ BuildRequires:  rust-rpm-macros
 
 Requires:       crate(equivalent-1) >= 1.0.0
 Requires:       crate(hashbrown-0.17) >= 0.17.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 Provides:       crate(%{pkgname}/std) = %{version}
