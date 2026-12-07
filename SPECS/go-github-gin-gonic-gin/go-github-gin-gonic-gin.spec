@@ -20,6 +20,10 @@ BuildSystem:    golangmodules
 
 # https://github.com/gin-gonic/gin/commit/b38c59de7fef67400a1c98efeae700a689c45783
 Patch0:         0001-change-Unwrap-method-receiver-to-value-type.patch
+# Backport https://github.com/gin-gonic/gin/commit/c1d06e3d08692f9eddde381a5e277b41fff5a297
+# (author: David Desmarais-Michaud, adapted for 1.8.1 interface assertion context)
+# so http.ResponseController can unwrap gin.ResponseWriter.
+Patch1000:      1000-add-support-for-go1.20-http-rwUnwrapper.patch
 
 BuildOption(prep):  -n %{_name}-%{version}
 BuildOption(check):  -skip TestContextFormFileFailed17

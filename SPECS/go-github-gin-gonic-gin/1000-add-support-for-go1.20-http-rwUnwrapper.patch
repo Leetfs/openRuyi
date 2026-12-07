@@ -1,0 +1,46 @@
+From efc85c84d0e7513d993dcfcd29680e28ac845add Mon Sep 17 00:00:00 2001
+From: David Desmarais-Michaud <desmarais.michaud.david@gmail.com>
+Date: Sun, 12 Feb 2023 00:01:43 -0500
+Subject: [PATCH] add supprt for go1.20 http.rwUnwrapper to gin.responseWriter
+ (#3489)
+
+---
+ response_writer.go      | 4 ++++
+ response_writer_test.go | 6 ++++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/response_writer.go b/response_writer.go
+index 77c7ed8..906db4b 100644
+--- a/response_writer.go
++++ b/response_writer.go
+@@ -51,6 +51,10 @@ type responseWriter struct {
+ 
+ var _ ResponseWriter = &responseWriter{}
+ 
++func (w *responseWriter) Unwrap() http.ResponseWriter {
++	return w.ResponseWriter
++}
++
+ func (w *responseWriter) reset(writer http.ResponseWriter) {
+ 	w.ResponseWriter = writer
+ 	w.size = noWritten
+diff --git a/response_writer_test.go b/response_writer_test.go
+index 57d163c..e04d5e5 100644
+--- a/response_writer_test.go
++++ b/response_writer_test.go
+@@ -30,6 +30,12 @@ func init() {
+ 	SetMode(TestMode)
+ }
+ 
++func TestResponseWriterUnwrap(t *testing.T) {
++	testWriter := httptest.NewRecorder()
++	writer := &responseWriter{ResponseWriter: testWriter}
++	assert.Same(t, testWriter, writer.Unwrap())
++}
++
+ func TestResponseWriterReset(t *testing.T) {
+ 	testWriter := httptest.NewRecorder()
+ 	writer := &responseWriter{}
+-- 
+2.54.0
+
