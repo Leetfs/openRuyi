@@ -1,24 +1,34 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
 # SPDX-FileContributor: misaka00251 <liuxin@iscas.ac.cn>
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
 Name:           rustup
-Version:        1.29.2
+Version:        1.29.3
 Release:        %autorelease
 Summary:        The Rust toolchain installer
 License:        MIT OR Apache-2.0
 URL:            https://github.com/rust-lang/rustup
-#!RemoteAsset:  sha256:ba43980f0651730631174635a0e7764831e810be08a06ae53f9c0620caef019d
+#!RemoteAsset:  sha256:e830fb32300e2bb69068321e701a328a5ebbfe86ec468dbda82f4fc3f6d3f276
 Source:         https://github.com/rust-lang/rustup/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildSystem:    rust
+
+# Drop optional opentelemetry tracing sink dependencies not packaged in openRuyi.
+Patch2000:      2000-Delete-opentelemetry.patch
+# Use the actual build target triple in tests.
+Patch2001:      2001-Fix-RVA23-host-triple-detection-in-rustup-test.patch
+# Relax exact FreeBSD libz-sys version pin to allow compatible 1.x providers.
+Patch2002:      2002-Relax-dependency-on-libz-sys.patch
 
 BuildOption(build):  --features no-self-update
 
 BuildRequires:  rust
 BuildRequires:  cargo
 BuildRequires:  rust-rpm-macros
+BuildRequires:  pkgconfig(openssl)
+# TakoPack-generated dependencies.
 BuildRequires:  crate(anstream-1/default) >= 1.0.0
 BuildRequires:  crate(anstyle-1/default) >= 1.0.11
 BuildRequires:  crate(anyhow-1/default) >= 1.0.69
@@ -28,12 +38,12 @@ BuildRequires:  crate(clap-4/default) >= 4.0.0
 BuildRequires:  crate(clap-4/derive) >= 4.0.0
 BuildRequires:  crate(clap-4/string) >= 4.0.0
 BuildRequires:  crate(clap-4/wrap-help) >= 4.0.0
-BuildRequires:  crate(clap-cargo-0.18/default) >= 0.18.3
+BuildRequires:  crate(clap-cargo-0.19/default) >= 0.19.0
 BuildRequires:  crate(clap-complete-4/default) >= 4.0.0
 BuildRequires:  crate(console-0.16/default) >= 0.16.0
-BuildRequires:  crate(effective-limits-0.5/default) >= 0.5.5
+BuildRequires:  crate(effective-limits-0.7/default) >= 0.7.0
 BuildRequires:  crate(enum-map-3/default) >= 3.0.0
-BuildRequires:  crate(faster-hex-0.10/default) >= 0.10.0
+BuildRequires:  crate(faster-hex-1/default) >= 1.0.0
 BuildRequires:  crate(flate2-1/zlib-rs) >= 1.1.1
 BuildRequires:  crate(fs-at-0.2/default) >= 0.2.1
 BuildRequires:  crate(futures-util-0.3/default) >= 0.3.31
@@ -48,7 +58,7 @@ BuildRequires:  crate(indicatif-0.18/default) >= 0.18.0
 BuildRequires:  crate(itertools-0.15/default) >= 0.15.0
 BuildRequires:  crate(libc-0.2/default) >= 0.2.0
 BuildRequires:  crate(libz-sys-1/default) >= 1.1.24
-BuildRequires:  crate(opener-0.8/default) >= 0.8.0
+BuildRequires:  crate(opener-0.9/default) >= 0.9.0
 BuildRequires:  crate(platforms-4) >= 4.0.0
 BuildRequires:  crate(platforms-4/default) >= 4.0.0
 BuildRequires:  crate(pulldown-cmark-0.13) >= 0.13.0
@@ -84,8 +94,8 @@ BuildRequires:  crate(tracing-subscriber-0.3/default) >= 0.3.23
 BuildRequires:  crate(tracing-subscriber-0.3/env-filter) >= 0.3.23
 BuildRequires:  crate(url-2/default) >= 2.4.0
 BuildRequires:  crate(wait-timeout-0.2/default) >= 0.2.0
-BuildRequires:  crate(windows-registry-0.6/default) >= 0.6.0
-BuildRequires:  crate(windows-result-0.4/default) >= 0.4.0
+BuildRequires:  crate(windows-registry-0.100/default) >= 0.100.0
+BuildRequires:  crate(windows-result-0.100/default) >= 0.100.0
 BuildRequires:  crate(windows-sys-0.61/default) >= 0.61.0
 BuildRequires:  crate(windows-sys-0.61/win32-foundation) >= 0.61.0
 BuildRequires:  crate(windows-sys-0.61/win32-security) >= 0.61.0
@@ -104,10 +114,10 @@ BuildRequires:  crate(windows-sys-0.61/win32-system-windowsprogramming) >= 0.61.
 BuildRequires:  crate(windows-sys-0.61/win32-ui) >= 0.61.0
 BuildRequires:  crate(windows-sys-0.61/win32-ui-windowsandmessaging) >= 0.61.0
 BuildRequires:  crate(xz2-0.1/default) >= 0.1.3
-BuildRequires:  crate(zstd-0.13) >= 0.13.0
-# Features: curl-backend
+BuildRequires:  crate(zstd-0.14) >= 0.14.0
+# TakoPack-generated dependencies for feature: curl-backend.
 BuildRequires:  crate(curl-0.4/default) >= 0.4.44
-# Features: reqwest-native-tls
+# TakoPack-generated dependencies for feature: reqwest-native-tls.
 BuildRequires:  crate(env-proxy-0.4/default) >= 0.4.1
 BuildRequires:  crate(reqwest-0.13/blocking) >= 0.13.0
 BuildRequires:  crate(reqwest-0.13/gzip) >= 0.13.0
@@ -115,35 +125,38 @@ BuildRequires:  crate(reqwest-0.13/http2) >= 0.13.0
 BuildRequires:  crate(reqwest-0.13/native-tls) >= 0.13.0
 BuildRequires:  crate(reqwest-0.13/socks) >= 0.13.0
 BuildRequires:  crate(reqwest-0.13/stream) >= 0.13.0
-# Features: reqwest-rustls-tls
+# TakoPack-generated dependencies for feature: reqwest-rustls-tls.
+BuildRequires:  crate(env-proxy-0.4/default) >= 0.4.1
+BuildRequires:  crate(reqwest-0.13/blocking) >= 0.13.0
+BuildRequires:  crate(reqwest-0.13/gzip) >= 0.13.0
+BuildRequires:  crate(reqwest-0.13/http2) >= 0.13.0
 BuildRequires:  crate(reqwest-0.13/rustls-no-provider) >= 0.13.0
+BuildRequires:  crate(reqwest-0.13/socks) >= 0.13.0
+BuildRequires:  crate(reqwest-0.13/stream) >= 0.13.0
 BuildRequires:  crate(rustls-0.23/aws-lc-rs) >= 0.23.0
 BuildRequires:  crate(rustls-0.23/logging) >= 0.23.0
 BuildRequires:  crate(rustls-0.23/tls12) >= 0.23.0
 BuildRequires:  crate(rustls-platform-verifier-0.7/default) >= 0.7.0
-# Features: openssl
-BuildRequires:  pkgconfig(openssl)
-BuildRequires:  crate(openssl-sys-0.9/default) >= 0.9
-BuildRequires:  crate(openssl-src-300/default) >= 300.5.4
-# Features: test
-BuildRequires:  crate(clap-cargo-0.18/testing-colors) >= 0.18.3
+# TakoPack-generated dependencies for feature: test.
+BuildRequires:  crate(clap-cargo-0.19/testing-colors) >= 0.19.0
 BuildRequires:  crate(snapbox-1/default) >= 1.0.0
 BuildRequires:  crate(snapbox-1/term-svg) >= 1.0.0
 BuildRequires:  crate(walkdir-2/default) >= 2.0.0
-# Dev dependencies
+# Additional dependencies required by OBS builds.
+BuildRequires:  crate(openssl-0.10/default) >= 0.10.0
+BuildRequires:  crate(openssl-sys-0.9/default) >= 0.9
+BuildRequires:  crate(openssl-src-300/default) >= 300.5.4
 BuildRequires:  crate(proptest-1/default) >= 1.1.0
+BuildRequires:  crate(rustls-webpki-0.103/default) >= 0.103.3
+BuildRequires:  crate(tokio-rustls-0.26/default) >= 0.26.4
+BuildRequires:  crate(webpki-root-certs-1/default) >= 1.0.0
 BuildRequires:  crate(httpdate-1/default) >= 1.0.3
 BuildRequires:  crate(jni-sys-0.4/default) >= 0.4.1
+BuildRequires:  crate(defmt-1/default) >= 1.1.0
 
 # Guys we can't install both
 Conflicts:      cargo
 Conflicts:      rust
-
-%patchlist
-2000-Delete-opentelemetry.patch
-# Use the actual build target triple in tests
-2001-Fix-RVA23-host-triple-detection-in-rustup-test.patch
-2002-Relax-dependency-on-libz-sys.patch
 
 %description
 Rustup installs The Rust Programming Language from the official release channels,
@@ -174,7 +187,7 @@ install -Dpm 0644 _rustup -t %{buildroot}/%{zsh_completions_dir}
 cargo test --offline --features test -- \
     --skip suite::cli_exact::check_updates \
     --skip suite::cli_ui::rustup_ui_doc_text_tests \
-    --skip suite::known_tuples::gen_known_tuples \
+    --skip suite::known_target_tuples::gen_known_target_tuples \
     --skip suite::static_roots::store_static_roots \
     --skip suite::cli_rustup_init_ui::rustup_init_unknown_arg
 
