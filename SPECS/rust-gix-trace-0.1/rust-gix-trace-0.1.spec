@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name gix-trace
-%global full_version 0.1.18
+%global full_version 0.1.21
 %global pkgname gix-trace-0.1
 
 Name:           rust-gix-trace-0.1
-Version:        0.1.18
+Version:        0.1.21
 Release:        %autorelease
 Summary:        Rust crate "gix-trace"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/GitoxideLabs/gitoxide
-#!RemoteAsset:  sha256:f69a13643b8437d4ca6845e08143e847a36ca82903eed13303475d0ae8b162e0
+#!RemoteAsset:  sha256:be3eb81d9dc914335923e50d52829c551feefd6a72d176c4130c546b67a60814
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
