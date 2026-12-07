@@ -10,10 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2018"
+edition = "2024"
 name = "minus"
-version = "5.6.1"
+version = "5.8.0"
 authors = ["Arijit Dey <arijid79@gmail.com>"]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 description = "An asynchronous data feedable terminal paging library for Rust"
 documentation = "https://docs.rs/minus"
 readme = "README.md"
@@ -25,12 +31,11 @@ keywords = [
     "more",
 ]
 categories = [
-    "Text processing",
-    "Command-line interface",
-    "Asynchronous",
+    "asynchronous",
+    "command-line-interface",
 ]
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/arijit79/minus"
+repository = "https://github.com/AMythicDev/minus"
 
 [package.metadata.docs.rs]
 all-features = true
@@ -39,10 +44,21 @@ rustdoc-args = [
     "docsrs",
 ]
 
+[features]
+clipboard = ["arboard"]
+dynamic_output = []
+search = ["regex"]
+static_output = []
+
 [lib]
 name = "minus"
 crate-type = ["lib"]
 path = "src/lib.rs"
+
+[[example]]
+name = "color-output"
+path = "examples/color-output.rs"
+required-features = ["static_output"]
 
 [[example]]
 name = "dyn_tokio"
@@ -50,8 +66,18 @@ path = "examples/dyn_tokio.rs"
 required-features = ["dynamic_output"]
 
 [[example]]
+name = "large_lines"
+path = "examples/large_lines.rs"
+required-features = ["static_output"]
+
+[[example]]
 name = "less-rs"
 path = "examples/less-rs.rs"
+required-features = ["dynamic_output"]
+
+[[example]]
+name = "msg-tokio"
+path = "examples/msg-tokio.rs"
 required-features = ["dynamic_output"]
 
 [[example]]
@@ -60,34 +86,21 @@ path = "examples/static.rs"
 required-features = ["static_output"]
 
 [[example]]
-name = "large_lines"
-path = "examples/large_lines.rs"
-required-features = ["static_output"]
-
-[[example]]
-name = "color-output"
-path = "examples/color-output.rs"
-required-features = ["static_output"]
-
-[[example]]
 name = "static-no-overflow"
 path = "examples/static-no-overflow.rs"
 required-features = ["static_output"]
 
-[[example]]
-name = "msg-tokio"
-path = "examples/msg-tokio.rs"
-required-features = ["dynamic_output"]
+[dependencies.arboard]
+version = "3"
+features = ["wayland-data-control"]
+optional = true
+default-features = false
 
 [dependencies.crossbeam-channel]
 version = "^0.5"
 
 [dependencies.crossterm]
-version = "^0.27"
-
-[dependencies.once_cell]
-version = "^1.18"
-features = ["parking_lot"]
+version = "^0.29"
 
 [dependencies.parking_lot]
 version = "0.12.1"
@@ -102,7 +115,7 @@ features = ["unicode-width"]
 default-features = false
 
 [dependencies.thiserror]
-version = "^1"
+version = "^2"
 
 [dev-dependencies.tokio]
 version = "^1.0"
@@ -112,8 +125,3 @@ features = [
     "rt-multi-thread",
     "time",
 ]
-
-[features]
-dynamic_output = []
-search = ["regex"]
-static_output = []
