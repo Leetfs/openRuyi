@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
@@ -7,12 +8,12 @@
 %define go_import_path  charm.land/glow/v3
 
 Name:           glow
-Version:        3.0.0
+Version:        3.1.0
 Release:        %autorelease
 Summary:        Render Markdown on the CLI, with pizzazz
 License:        MIT
 URL:            https://github.com/charmbracelet/glow
-#!RemoteAsset:  sha256:18df6f3c09157021366b8c702b5badba405d37dbb42f132353eb50c1b0d3f464
+#!RemoteAsset:  sha256:84e681f919fdbc0d004d4b8bf04bf9ea270de849763f324220264f97ce98e4d6
 Source0:        https://github.com/charmbracelet/glow/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildSystem:    golangmodules
 
@@ -20,25 +21,29 @@ BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(charm.land/bubbles/v2)
 BuildRequires:  go(charm.land/bubbletea/v2)
-BuildRequires:  go(charm.land/glamour/v2)
+BuildRequires:  go(charm.land/glamour/v2) >= 2.1.0
 BuildRequires:  go(charm.land/lipgloss/v2)
 BuildRequires:  go(github.com/atotto/clipboard)
 BuildRequires:  go(github.com/caarlos0/env/v11)
 BuildRequires:  go(github.com/charmbracelet/log)
+BuildRequires:  go(github.com/charmbracelet/ultraviolet)
 BuildRequires:  go(github.com/charmbracelet/x)
 BuildRequires:  go(github.com/dustin/go-humanize)
 BuildRequires:  go(github.com/fsnotify/fsnotify)
 BuildRequires:  go(github.com/mattn/go-runewidth)
 BuildRequires:  go(github.com/mitchellh/go-homedir)
+BuildRequires:  go(github.com/muesli/cancelreader)
 BuildRequires:  go(github.com/muesli/gitcha)
 BuildRequires:  go(github.com/muesli/go-app-paths)
 BuildRequires:  go(github.com/muesli/mango-cobra)
 BuildRequires:  go(github.com/muesli/reflow)
 BuildRequires:  go(github.com/muesli/roff)
 BuildRequires:  go(github.com/muesli/termenv)
+BuildRequires:  go(github.com/rivo/uniseg)
 BuildRequires:  go(github.com/sahilm/fuzzy)
 BuildRequires:  go(github.com/spf13/cobra)
 BuildRequires:  go(github.com/spf13/viper)
+BuildRequires:  go(golang.org/x/sys)
 BuildRequires:  go(golang.org/x/term)
 BuildRequires:  go(golang.org/x/text)
 BuildRequires:  go(mvdan.cc/sh/v3)
@@ -55,25 +60,29 @@ Provides:       go(%{go_import_path}) = %{version}
 
 Requires:       go(charm.land/bubbles/v2)
 Requires:       go(charm.land/bubbletea/v2)
-Requires:       go(charm.land/glamour/v2)
+Requires:       go(charm.land/glamour/v2) >= 2.1.0
 Requires:       go(charm.land/lipgloss/v2)
 Requires:       go(github.com/atotto/clipboard)
 Requires:       go(github.com/caarlos0/env/v11)
 Requires:       go(github.com/charmbracelet/log)
+Requires:       go(github.com/charmbracelet/ultraviolet)
 Requires:       go(github.com/charmbracelet/x)
 Requires:       go(github.com/dustin/go-humanize)
 Requires:       go(github.com/fsnotify/fsnotify)
 Requires:       go(github.com/mattn/go-runewidth)
 Requires:       go(github.com/mitchellh/go-homedir)
+Requires:       go(github.com/muesli/cancelreader)
 Requires:       go(github.com/muesli/gitcha)
 Requires:       go(github.com/muesli/go-app-paths)
 Requires:       go(github.com/muesli/mango-cobra)
 Requires:       go(github.com/muesli/reflow)
 Requires:       go(github.com/muesli/roff)
 Requires:       go(github.com/muesli/termenv)
+Requires:       go(github.com/rivo/uniseg)
 Requires:       go(github.com/sahilm/fuzzy)
 Requires:       go(github.com/spf13/cobra)
 Requires:       go(github.com/spf13/viper)
+Requires:       go(golang.org/x/sys)
 Requires:       go(golang.org/x/term)
 Requires:       go(golang.org/x/text)
 Requires:       go(mvdan.cc/sh/v3)
