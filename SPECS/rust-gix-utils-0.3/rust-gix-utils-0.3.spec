@@ -4,24 +4,26 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name gix-utils
-%global full_version 0.3.1
+%global full_version 0.3.6
 %global pkgname gix-utils-0.3
 
 Name:           rust-gix-utils-0.3
-Version:        0.3.1
+Version:        0.3.6
 Release:        %autorelease
 Summary:        Rust crate "gix-utils"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/GitoxideLabs/gitoxide
-#!RemoteAsset:  sha256:befcdbdfb1238d2854591f760a48711bed85e72d80a10e8f2f93f656746ef7c5
+#!RemoteAsset:  sha256:0da1c46491b49458a446cc76f0085860f8164c2290742e0aa8c653ce67240a97
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
 BuildRequires:  rust-rpm-macros
 
-Requires:       crate(fastrand-2/default) >= 2.0.0
+Requires:       crate(fastrand-2) >= 2.4.1
+Requires:       crate(getrandom-0.4/default) >= 0.4.0
 Requires:       crate(unicode-normalization-0.1) >= 0.1.19
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
