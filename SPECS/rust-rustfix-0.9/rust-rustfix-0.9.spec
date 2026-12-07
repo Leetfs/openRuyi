@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name rustfix
-%global full_version 0.9.4
+%global full_version 0.9.8
 %global pkgname rustfix-0.9
 
 Name:           rust-rustfix-0.9
-Version:        0.9.4
+Version:        0.9.8
 Release:        %autorelease
 Summary:        Rust crate "rustfix"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/rust-lang/cargo
-#!RemoteAsset:  sha256:864792a841a1d785ba91b8d2a75e1936b40bc517020c3c2958ac403b92e4f00a
+#!RemoteAsset:  sha256:c614151d9f1b1e1f23041dacbf5f8dfab85687455b9e553f19f3d70275d1fe1c
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -22,9 +22,9 @@ BuildRequires:  rust-rpm-macros
 
 Requires:       crate(serde-1/default) >= 1.0.228
 Requires:       crate(serde-1/derive) >= 1.0.228
-Requires:       crate(serde-json-1/default) >= 1.0.145
-Requires:       crate(thiserror-2/default) >= 2.0.17
-Requires:       crate(tracing-0.1/std) >= 0.1.41
+Requires:       crate(serde-json-1/default) >= 1.0.149
+Requires:       crate(thiserror-2/default) >= 2.0.18
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
