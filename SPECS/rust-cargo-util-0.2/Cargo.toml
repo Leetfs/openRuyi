@@ -11,9 +11,9 @@
 
 [package]
 edition = "2024"
-rust-version = "1.89"
+rust-version = "1.98"
 name = "cargo-util"
-version = "0.2.24"
+version = "0.2.33"
 build = false
 autolib = false
 autobins = false
@@ -21,7 +21,6 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "Miscellaneous support code used by Cargo."
-homepage = "https://github.com/rust-lang/cargo"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/rust-lang/cargo"
@@ -32,34 +31,37 @@ name = "cargo_util"
 path = "src/lib.rs"
 
 [dependencies.anyhow]
-version = "1.0.98"
+version = "1.0.102"
 
 [dependencies.filetime]
-version = "0.2.25"
+version = "0.2.27"
 
 [dependencies.hex]
 version = "0.4.3"
 
 [dependencies.ignore]
-version = "0.4.23"
+version = "0.4.25"
 
 [dependencies.jobserver]
-version = "0.1.33"
+version = "0.1.34"
+
+[dependencies.portable-atomic]
+version = "1.13.1"
 
 [dependencies.same-file]
 version = "1.0.6"
 
 [dependencies.sha2]
-version = "0.10.9"
+version = "0.11.0"
 
 [dependencies.shell-escape]
 version = "0.1.5"
 
 [dependencies.tempfile]
-version = "3.20.0"
+version = "3.27.0"
 
 [dependencies.tracing]
-version = "0.1.41"
+version = "0.1.44"
 features = ["std"]
 default-features = false
 
@@ -71,13 +73,13 @@ version = "0.10.1"
 features = ["mac_os_10_7_support"]
 
 [target."cfg(unix)".dependencies.libc]
-version = "0.2.174"
+version = "0.2.184"
 
 [target."cfg(windows)".dependencies.miow]
-version = "0.6.0"
+version = "0.6.1"
 
 [target."cfg(windows)".dependencies.windows-sys]
-version = "0.60"
+version = "0.61"
 features = [
     "Win32_Storage_FileSystem",
     "Win32_Foundation",
@@ -87,6 +89,7 @@ features = [
 [lints.clippy]
 dbg_macro = "warn"
 disallowed_methods = "warn"
+disallowed_types = "warn"
 print_stderr = "warn"
 print_stdout = "warn"
 self_named_module_files = "warn"
