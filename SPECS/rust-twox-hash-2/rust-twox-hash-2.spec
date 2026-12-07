@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name twox-hash
-%global full_version 2.1.2
+%global full_version 2.1.5
 %global pkgname twox-hash-2
 
 Name:           rust-twox-hash-2
-Version:        2.1.2
+Version:        2.1.5
 Release:        %autorelease
 Summary:        Rust crate "twox-hash"
 License:        MIT
 URL:            https://github.com/shepmaster/twox-hash
-#!RemoteAsset:  sha256:9ea3136b675547379c4bd395ca6b938e5ad3c3d20fad76e7fe85f9e0d011419c
+#!RemoteAsset:  sha256:86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
