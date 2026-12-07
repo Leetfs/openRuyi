@@ -5,13 +5,13 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 Name:           sequoia-chameleon-gnupg
-Version:        0.13.1
+Version:        0.13.2
 Release:        %autorelease
 Summary:        GnuPG-compatible commands implemented with Sequoia
 License:        GPL-3.0-or-later
 URL:            https://sequoia-pgp.org/
 VCS:            git:https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg
-#!RemoteAsset:  sha256:709cc7440fe79a0794209c82e48fe5044358f1e37d11bb9a4a27ebe64fb6eae2
+#!RemoteAsset:  sha256:338d25225b814b569a0cd40b097cf2e1c96f7d864259e7a83040737cc08ce443
 Source0:        https://static.crates.io/crates/%{name}/%{version}/download#/%{name}-%{version}.tar.gz
 BuildSystem:    rust
 
@@ -34,36 +34,35 @@ BuildRequires:  crate(chrono-0.4/default) >= 0.4.0
 BuildRequires:  crate(clap-4) >= 4.4.18
 BuildRequires:  crate(clap-complete-4) >= 4.4.9
 BuildRequires:  crate(clap-mangen-0.2) >= 0.2.19
-BuildRequires:  crate(daemonize-0.5/default) >= 0.5.0
+BuildRequires:  crate(daemonix-0.1/default) >= 0.1.0
 BuildRequires:  crate(dirs-5/default) >= 5.0.0
 BuildRequires:  crate(fd-lock-3) >= 3.0.0
 BuildRequires:  crate(filetime-0.2/default) >= 0.2.0
 BuildRequires:  crate(futures-0.3/default) >= 0.3.0
 BuildRequires:  crate(indexmap-2/default) >= 2.0.0
-BuildRequires:  crate(interprocess-1) >= 1.0.0
 BuildRequires:  crate(libc-0.2) >= 0.2.0
 BuildRequires:  crate(libc-0.2/default) >= 0.2.0
 BuildRequires:  crate(memchr-2/default) >= 2.0.0
 BuildRequires:  crate(openssh-keys-0.6) >= 0.6.0
 BuildRequires:  crate(percent-encoding-2/default) >= 2.0.0
-BuildRequires:  crate(rand-0.8/default) >= 0.8.0
-BuildRequires:  crate(rand-distr-0.4) >= 0.4.0
+BuildRequires:  crate(rand-0.10/default) >= 0.10.0
+BuildRequires:  crate(rand-0.10/thread-rng) >= 0.10.0
+BuildRequires:  crate(rand-distr-0.6) >= 0.6.0
 BuildRequires:  crate(rayon-1/default) >= 1.0.0
-BuildRequires:  crate(reqwest-0.12/default) >= 0.12.0
-BuildRequires:  crate(reqwest-0.12/socks) >= 0.12.0
+BuildRequires:  crate(reqwest-0.13/default) >= 0.13.0
+BuildRequires:  crate(reqwest-0.13/socks) >= 0.13.0
 BuildRequires:  crate(roff-0.2) >= 0.2.0
 BuildRequires:  crate(rpassword-7/default) >= 7.0.0
 BuildRequires:  crate(rusqlite-0.29/default) >= 0.29.0
 BuildRequires:  crate(sequoia-cert-store-0.7) >= 0.7.0
-BuildRequires:  crate(sequoia-gpg-agent-0.6) >= 0.6.0
+BuildRequires:  crate(sequoia-gpg-agent-0.6) >= 0.6.1
 BuildRequires:  crate(sequoia-ipc-0.36) >= 0.36.0
-BuildRequires:  crate(sequoia-net-0.30) >= 0.30.0
+BuildRequires:  crate(sequoia-net-0.32/reqwest) >= 0.32.0
 BuildRequires:  crate(sequoia-openpgp-2/compression) >= 2.0.0
 BuildRequires:  crate(sequoia-policy-config-0.8) >= 0.8.0
-BuildRequires:  crate(sequoia-wot-0.14) >= 0.14.0
+BuildRequires:  crate(sequoia-wot-0.15) >= 0.15.0
 BuildRequires:  crate(serde-1/default) >= 1.0.0
 BuildRequires:  crate(serde-1/derive) >= 1.0.0
-BuildRequires:  crate(serde-json-1/default) >= 1.0.0
 BuildRequires:  crate(shellexpand-3/default) >= 3.0.0
 BuildRequires:  crate(tempfile-3/default) >= 3.0.0
 BuildRequires:  crate(thiserror-1) >= 1.0.0
@@ -72,15 +71,25 @@ BuildRequires:  crate(tokio-1/default) >= 1.19.0
 BuildRequires:  crate(tokio-1/fs) >= 1.19.0
 BuildRequires:  crate(tokio-1/io-std) >= 1.19.0
 BuildRequires:  crate(tokio-1/io-util) >= 1.19.0
+BuildRequires:  crate(tokio-1/macros) >= 1.19.0
 BuildRequires:  crate(tokio-1/net) >= 1.19.0
 BuildRequires:  crate(tokio-1/process) >= 1.19.0
 BuildRequires:  crate(tokio-1/rt-multi-thread) >= 1.19.0
 # Additional dependencies required by OBS builds.
+BuildRequires:  crate(sequoia-openpgp-2/crypto-nettle) >= 2.0.0
+BuildRequires:  crate(sequoia-net-0.32/dane-client) >= 0.32.0
+BuildRequires:  crate(anyhow-1/backtrace) >= 1.0.0
+BuildRequires:  crate(bzip2-0.6/default) >= 0.6.0
+BuildRequires:  crate(diff-0.1/default) >= 0.1.0
 BuildRequires:  crate(editdistancek-1/default) >= 1.0.0
 BuildRequires:  crate(histo-1/default) >= 1.0.0
-BuildRequires:  crate(ntest-0.9/default) >= 0.9.0
-BuildRequires:  crate(pty-process-0.4) >= 0.4.0
+BuildRequires:  crate(interprocess-1) >= 1.0.0
+BuildRequires:  crate(ntest-0.10/default) >= 0.10.0
+BuildRequires:  crate(pty-process-0.5) >= 0.5.0
+BuildRequires:  crate(regex-1/default) >= 1.0.0
+BuildRequires:  crate(serde-json-1/default) >= 1.0.0
 BuildRequires:  crate(serde-with-3/default) >= 3.0.0
+BuildRequires:  crate(stfu8-0.2/default) >= 0.2.0
 BuildRequires:  crate(tar-0.4) >= 0.4.0
 BuildRequires:  crate(aes-gcm-0.10) >= 0.10.3
 BuildRequires:  crate(botan-0.10) >= 0.10.7
@@ -90,7 +99,6 @@ BuildRequires:  crate(eax-0.5) >= 0.5.0
 BuildRequires:  crate(ed25519-2) >= 2.2.3
 BuildRequires:  crate(ed25519-dalek-2) >= 2.2.0
 BuildRequires:  crate(hkdf-0.12) >= 0.12.4
-BuildRequires:  crate(sequoia-openpgp-2/crypto-nettle) >= 2.0.0
 BuildRequires:  crate(num-bigint-dig-0.8) >= 0.8.6
 BuildRequires:  crate(ocb3-0.1) >= 0.1.0
 BuildRequires:  crate(ossl-1) >= 1.5.3
@@ -102,6 +110,8 @@ BuildRequires:  crate(clap-4/default) >= 4.4.18
 BuildRequires:  crate(block-padding-0.3) >= 0.3.3
 BuildRequires:  crate(prettyplease-0.2) >= 0.2.37
 BuildRequires:  crate(annotate-snippets-0.11) >= 0.11.5
+BuildRequires:  crate(openssl-sys-0.9) >= 0.9.117
+BuildRequires:  crate(jni-sys-0.4/default) >= 0.4.1
 
 Requires:       gnupg
 
@@ -109,9 +119,22 @@ Requires:       gnupg
 Sequoia's reimplementation of the GnuPG interface.
 
 %build -p
+%ifarch riscv64
+# Avoid LLVM RVV scalable-vector TypeSize ICE under -C opt-level=3 -C lto.
+export RUST_MIN_STACK=16777216
+export CARGO_PROFILE_RELEASE_LTO=false
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=1
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
+%endif
 export ASSET_OUT_DIR="$PWD/assets"
 
 %check -p
+%ifarch riscv64
+export RUST_MIN_STACK=16777216
+export CARGO_PROFILE_RELEASE_LTO=false
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=1
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
+%endif
 # Cached integration-test keys were created in 2022 with a three-year lifetime.
 export LD_PRELOAD=%{_libdir}/libfaketime.so.1
 export FAKETIME="@2024-05-16 12:00:00"
