@@ -1,0 +1,59 @@
+From 0fbb23fc4994a81b5d8af2b38d70bb4e9854cfd3 Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 8 Dec 2026 03:06:06 +0800
+Subject: [PATCH] material/color: prevent FMA contraction from returning
+ negative zero L*
+
+On architectures where the Go compiler fuses multiply-subtract into an
+FMA instruction (such as FMSUB.D on riscv64), evaluating
+116.0*labFunc(0) - 16.0 computes 116.0*float64(16.0/116.0) - 16.0 with
+unrounded intermediate precision and returns -6.22e-16 instead of 0.0.
+That negative value breaks exact ftone != 0 checks for pure black in
+material/dynamic constraint conformance tests.
+
+Wrap the multiplication in an explicit float64(...) conversion, which
+disables FMA contraction per the Go language specification so L* for
+black evaluates cleanly to 0.0 on all architectures.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ material/color/lab.go | 4 ++--
+ material/color/xyz.go | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/material/color/lab.go b/material/color/lab.go
+index 965bc44..7ad28b2 100644
+--- a/material/color/lab.go
++++ b/material/color/lab.go
+@@ -104,7 +104,7 @@ func YFromLstar(lstar float64) float64 {
+ // y is the Y value in the XYZ color space.
+ // It returns the corresponding L* value in the CIELAB color space.
+ func LstarFromY(y float64) float64 {
+-	return 116.0*labFunc(y/100.0) - 16.0
++	return float64(116.0*labFunc(y/100.0)) - 16.0
+ }
+ 
+ // labFunc is part of the conversion from XYZ to Lab color space. It applies a
+@@ -125,5 +125,5 @@ func labInvFunc(ft float64) float64 {
+ 		return ft3
+ 	}
+ 	// Otherwise, reverse the linear approximation
+-	return (116*ft - 16) / CieK
++	return (float64(116*ft) - 16) / CieK
+ }
+diff --git a/material/color/xyz.go b/material/color/xyz.go
+index 6bd1ced..f7deb2f 100644
+--- a/material/color/xyz.go
++++ b/material/color/xyz.go
+@@ -78,7 +78,7 @@ func (c XYZ) ToLab() Lab {
+ 
+ 	fx, fy, fz := labFunc(nx), labFunc(ny), labFunc(nz)
+ 
+-	l := (116.0 * fy) - 16
++	l := float64(116.0*fy) - 16
+ 	a := 500.0 * (fx - fy)
+ 	b := 200.0 * (fy - fz)
+ 	return NewLab(l, a, b)
+-- 
+2.54.0
+
