@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
 # SPDX-FileCopyrightText: (C) 2026 openRuyi Project Contributors
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
@@ -276,7 +277,7 @@ BuildRequires:  go(sigs.k8s.io/yaml)
 1001-vultr-support-govultr-3.33.patch
 # Use the automemlimit v1 API provided by the repository package.
 2000-use-automemlimit-v1-Set-API.patch
-# Match the OpenTelemetry schema URL provided by the packaged SDK.
+# Align tracing semantic conventions with packaged OpenTelemetry 1.48 (schema 1.45.0).
 2001-align-tracing-semconv-with-packaged-otel.patch
 
 %description
