@@ -1,0 +1,200 @@
+From 6d339011a506e97e6f887c99a4998701a04120f8 Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 29 Dec 2026 11:10:35 +0800
+Subject: [PATCH] Hijack CONNECT tunnel in TestProxyDial and
+ TestProxyAuthorizationDial
+
+Starting with Go 1.27 (CVE-2026-94439 / golang/go#81744), net/http's
+HTTP/1 server always closes a connection after a CONNECT response if the
+handler does not hijack the connection.
+
+TestProxyDial and TestProxyAuthorizationDial previously reused the
+backend httptest.Server as the proxy by writing HTTP 200 to CONNECT and
+returning without hijacking, relying on the connection remaining open for
+the subsequent WebSocket upgrade request. Under Go 1.27 this causes Dial
+to fail with unexpected EOF.
+
+Use a dedicated CONNECT proxy httptest.Server that verifies the request
+method and optional Proxy-Authorization header, hijacks the client
+connection, sends 200 Connection Established, and tunnels traffic to the
+backend WebSocket server.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ client_server_test.go | 125 ++++++++++++++++++++++++++----------------
+ 1 file changed, 78 insertions(+), 47 deletions(-)
+
+diff --git a/client_server_test.go b/client_server_test.go
+index d1ac2db..02c912d 100644
+--- a/client_server_test.go
++++ b/client_server_test.go
+@@ -24,6 +24,8 @@ import (
+ 	"net/url"
+ 	"reflect"
+ 	"strings"
++	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ )
+@@ -148,34 +150,75 @@ func sendRecv(t *testing.T, ws *Conn) {
+ 	}
+ }
+ 
++func newConnectProxyServer(expectedProxyAuth string) (*httptest.Server, *int32, func()) {
++	var connected int32
++	var wg sync.WaitGroup
++	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		wg.Add(1)
++		defer wg.Done()
++
++		if r.Method != http.MethodConnect {
++			http.Error(w, "connect not received", http.StatusMethodNotAllowed)
++			return
++		}
++		if expectedProxyAuth != "" && r.Header.Get("Proxy-Authorization") != expectedProxyAuth {
++			http.Error(w, "connect with proxy authorization not received", http.StatusProxyAuthRequired)
++			return
++		}
++		upstream, err := (&net.Dialer{}).DialContext(r.Context(), "tcp", r.Host)
++		if err != nil {
++			http.Error(w, err.Error(), http.StatusBadGateway)
++			return
++		}
++		defer upstream.Close()
++
++		atomic.StoreInt32(&connected, 1)
++		client, brw, err := w.(http.Hijacker).Hijack()
++		if err != nil {
++			http.Error(w, err.Error(), http.StatusInternalServerError)
++			return
++		}
++		defer client.Close()
++
++		if _, err := brw.WriteString("HTTP/1.1 200 Connection Established\r\n\r\n"); err != nil {
++			return
++		}
++		if err := brw.Flush(); err != nil {
++			return
++		}
++
++		done := make(chan struct{}, 2)
++		go func() {
++			_, _ = io.Copy(upstream, brw)
++			done <- struct{}{}
++		}()
++		go func() {
++			_, _ = io.Copy(client, upstream)
++			done <- struct{}{}
++		}()
++		<-done
++		client.Close()
++		upstream.Close()
++		<-done
++	}))
++	closeFn := func() {
++		proxy.Close()
++		wg.Wait()
++	}
++	return proxy, &connected, closeFn
++}
++
+ func TestProxyDial(t *testing.T) {
+ 	s := newServer(t)
+ 	defer s.Close()
+ 
+-	surl, _ := url.Parse(s.Server.URL)
++	proxy, connected, closeProxy := newConnectProxyServer("")
++	defer closeProxy()
+ 
+-	cstDialer := cstDialer // make local copy for modification on next line.
+-	cstDialer.Proxy = http.ProxyURL(surl)
+-
+-	connect := false
+-	origHandler := s.Server.Config.Handler
+-
+-	// Capture the request Host header.
+-	s.Server.Config.Handler = http.HandlerFunc(
+-		func(w http.ResponseWriter, r *http.Request) {
+-			if r.Method == http.MethodConnect {
+-				connect = true
+-				w.WriteHeader(http.StatusOK)
+-				return
+-			}
++	purl, _ := url.Parse(proxy.URL)
+ 
+-			if !connect {
+-				t.Log("connect not received")
+-				http.Error(w, "connect not received", http.StatusMethodNotAllowed)
+-				return
+-			}
+-			origHandler.ServeHTTP(w, r)
+-		})
++	cstDialer := cstDialer // make local copy for modification on next line.
++	cstDialer.Proxy = http.ProxyURL(purl)
+ 
+ 	ws, _, err := cstDialer.Dial(s.URL, nil)
+ 	if err != nil {
+@@ -183,39 +226,24 @@ func TestProxyDial(t *testing.T) {
+ 	}
+ 	defer ws.Close()
+ 	sendRecv(t, ws)
++	if atomic.LoadInt32(connected) == 0 {
++		t.Fatal("connect not received")
++	}
+ }
+ 
+ func TestProxyAuthorizationDial(t *testing.T) {
+ 	s := newServer(t)
+ 	defer s.Close()
+ 
+-	surl, _ := url.Parse(s.Server.URL)
+-	surl.User = url.UserPassword("username", "password")
++	expectedProxyAuth := "Basic " + base64.StdEncoding.EncodeToString([]byte("username:password"))
++	proxy, connected, closeProxy := newConnectProxyServer(expectedProxyAuth)
++	defer closeProxy()
+ 
+-	cstDialer := cstDialer // make local copy for modification on next line.
+-	cstDialer.Proxy = http.ProxyURL(surl)
+-
+-	connect := false
+-	origHandler := s.Server.Config.Handler
+-
+-	// Capture the request Host header.
+-	s.Server.Config.Handler = http.HandlerFunc(
+-		func(w http.ResponseWriter, r *http.Request) {
+-			proxyAuth := r.Header.Get("Proxy-Authorization")
+-			expectedProxyAuth := "Basic " + base64.StdEncoding.EncodeToString([]byte("username:password"))
+-			if r.Method == http.MethodConnect && proxyAuth == expectedProxyAuth {
+-				connect = true
+-				w.WriteHeader(http.StatusOK)
+-				return
+-			}
++	purl, _ := url.Parse(proxy.URL)
++	purl.User = url.UserPassword("username", "password")
+ 
+-			if !connect {
+-				t.Log("connect with proxy authorization not received")
+-				http.Error(w, "connect with proxy authorization not received", http.StatusMethodNotAllowed)
+-				return
+-			}
+-			origHandler.ServeHTTP(w, r)
+-		})
++	cstDialer := cstDialer // make local copy for modification on next line.
++	cstDialer.Proxy = http.ProxyURL(purl)
+ 
+ 	ws, _, err := cstDialer.Dial(s.URL, nil)
+ 	if err != nil {
+@@ -223,6 +251,9 @@ func TestProxyAuthorizationDial(t *testing.T) {
+ 	}
+ 	defer ws.Close()
+ 	sendRecv(t, ws)
++	if atomic.LoadInt32(connected) == 0 {
++		t.Fatal("connect with proxy authorization not received")
++	}
+ }
+ 
+ func TestDial(t *testing.T) {
+-- 
+2.54.0
+

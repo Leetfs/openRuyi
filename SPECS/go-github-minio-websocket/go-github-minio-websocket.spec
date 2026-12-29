@@ -18,6 +18,11 @@ Source0:        https://github.com/minio/websocket/archive/v%{version}.tar.gz#/%
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
+# Hijack and tunnel CONNECT connections in TestProxyDial and TestProxyAuthorizationDial
+# because Go 1.27 net/http (CVE-2026-94439 / golang/go#81744) closes connections after
+# unhijacked CONNECT responses.
+Patch2000:      2000-hijack-connect-in-proxy-dial-tests.patch
+
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 
