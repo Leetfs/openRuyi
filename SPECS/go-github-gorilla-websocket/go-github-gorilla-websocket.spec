@@ -22,6 +22,10 @@ BuildSystem:    golangmodules
 # Backport upstream commit ad0b815 to deflake proxy unit tests.
 # https://github.com/gorilla/websocket/commit/ad0b815061a606d1f16de28f405996d586bc9738
 Patch1000:      1000-deflake-proxy-unit-tests.patch
+# Hijack and tunnel CONNECT connections in TestProxyDial and TestProxyAuthorizationDial
+# because Go 1.27 net/http (CVE-2026-94439 / golang/go#81744) closes connections after
+# unhijacked CONNECT responses.
+Patch2000:      2000-hijack-connect-in-proxy-dial-tests.patch
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
