@@ -1,0 +1,40 @@
+#!/usr/bin/sh
+# If using normal root, avoid changing anything.
+if [ -z "$RPM_BUILD_ROOT" ] || [ "$RPM_BUILD_ROOT" = "/" ]; then
+	exit 0
+fi
+if [ "$RPM_ARCH" = "noarch" ]; then
+	exit 0
+fi
+
+STRIP=${1:-strip}
+NCPUS=${RPM_BUILD_NCPUS:-1}
+
+case `uname -a` in
+Darwin*) exit 0 ;;
+*) ;;
+esac
+
+OBJDUMP="${STRIP%strip}objdump"
+if [ "$OBJDUMP" = "$STRIP" ] || ! command -v "$OBJDUMP" >/dev/null 2>&1; then
+	OBJDUMP=objdump
+fi
+
+# Strip debug symbols from native ELF static archives (.a), skipping non-ELF
+# archives (e.g. Windows COFF .a/.lib) and foreign-arch ELF archives unsupported
+# by host strip.
+cd "$RPM_BUILD_ROOT" || exit 0
+find . -path './usr/lib/debug' -prune -o -type f -name '*.a' -print0 | \
+	eu-elfclassify --any-ar-member --elf-file --not-program --not-library --not-linux-kernel-module --stdin0 --print0 | \
+	xargs -0 -r -P"$NCPUS" -n32 sh -c '
+		strip=$1
+		objdump=$2
+		shift 2
+		for f in "$@"; do
+			out=$(LC_ALL=C "$objdump" -f "$f" 2>/dev/null) || continue
+			case "$out" in
+			""|*"architecture: UNKNOWN!"*|*"file format pe"*|*"file format coff"*) continue ;;
+			esac
+			"$strip" -p -g "$f" || exit 1
+		done
+	' ARG0 "$STRIP" "$OBJDUMP"

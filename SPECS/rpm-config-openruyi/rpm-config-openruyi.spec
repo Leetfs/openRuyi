@@ -3,6 +3,7 @@
 # SPDX-FileContributor: Zheng Junjie <zhengjunjie@iscas.ac.cn>
 # SPDX-FileContributor: misaka00251 <liuxin@iscas.ac.cn>
 # SPDX-FileContributor: panglars <panghao.riscv@isrc.iscas.ac.cn>
+# SPDX-FileContributor: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
@@ -27,6 +28,7 @@ Requires:       rpm
 %sourcelist
 brp-openruyi
 brp-strip-lto
+brp-strip-static-archive
 firmware.attr
 firmware.prov
 macros
@@ -64,6 +66,7 @@ mkdir -p %{buildroot}%{_fileattrsdir}
 install -p -m 644 -t %{buildroot}%{_fileattrsdir} *.attr
 install -p -m 755 -t %{buildroot}%{_rpmconfigdir} brp-openruyi
 install -p -m 755 -t %{buildroot}%{_rpmconfigdir}/openruyi brp-strip-lto
+install -p -m 755 -t %{buildroot}%{_rpmconfigdir}/openruyi brp-strip-static-archive
 mkdir -p %{buildroot}%{_rpmconfigdir}/macros.d
 install -p -m 755 -t %{buildroot}%{_rpmconfigdir}/ *.prov
 install -p -m 644 -t %{buildroot}%{_rpmconfigdir}/macros.d macros.*
@@ -73,6 +76,7 @@ install -p -m 644 -t %{buildroot}%{_rpmconfigdir}/macros.d macros.*
 %{_rpmconfigdir}/openruyi/macros
 %{_rpmconfigdir}/openruyi/rpmrc
 %{_rpmconfigdir}/openruyi/brp-strip-lto
+%{_rpmconfigdir}/openruyi/brp-strip-static-archive
 %{_rpmconfigdir}/macros.d/macros.*
 %{_rpmconfigdir}/fileattrs/*
 %{_rpmconfigdir}/brp-openruyi

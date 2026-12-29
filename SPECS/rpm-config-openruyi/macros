@@ -25,21 +25,26 @@
 # package build macros
 %make_install           make install DESTDIR="%{?buildroot}"
 
-# this script calls all scripts in /usr/lib/rpm/brp-openruyi.d
-%__os_install_post  \
-	/usr/lib/rpm/brp-compress \
+# binary/LTO/static-archive stripping (skipped for noarch packages)
+%__os_install_post_strip \
     %{!?__debug_package:\
     %{?__brp_strip} \
     } \
     %{?__brp_strip_lto} \
     %{!?_preserve_static_debuginfo: %{?__brp_strip_static_archive} } \
+%{nil}
+
+# this script calls all scripts in /usr/lib/rpm/brp-openruyi.d
+%__os_install_post  \
+	/usr/lib/rpm/brp-compress \
+    %{lua:if rpm.expand("%{_target_cpu}") ~= "noarch" then print(rpm.expand("%{__os_install_post_strip}")) end} \
     %{?__brp_remove_la_files} \
 	/usr/lib/rpm/brp-openruyi \
 %{nil}
 
 %run_ldconfig /sbin/ldconfig
 %__brp_strip_lto /usr/lib/rpm/openruyi/brp-strip-lto %{__strip}
-%__brp_strip_static_archive /usr/lib/rpm/brp-strip-static-archive %{__strip}
+%__brp_strip_static_archive /usr/lib/rpm/openruyi/brp-strip-static-archive %{__strip}
 
 # find-supplements.ksyms parses this macro directly out of the spec file:
 %supplements_kernel_module() \
