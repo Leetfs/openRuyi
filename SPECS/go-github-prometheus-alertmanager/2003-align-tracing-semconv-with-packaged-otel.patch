@@ -1,0 +1,30 @@
+From 844923bd2b16050f97c4d4b61254fcbb6807ff5f Mon Sep 17 00:00:00 2001
+From: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+Date: Tue, 29 Dec 2026 11:08:35 +0800
+Subject: [PATCH] tracing: align semantic conventions with OpenTelemetry 1.48
+
+Import go.opentelemetry.io/otel/semconv/v1.45.0 so the schema URL passed
+to resource.New matches the schema URL emitted by the built-in resource
+detectors in packaged OpenTelemetry 1.48.0, avoiding ErrSchemaURLConflict.
+
+Signed-off-by: Li Guan <guanli.oerv@isrc.iscas.ac.cn>
+---
+ tracing/tracing.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tracing/tracing.go b/tracing/tracing.go
+index 77a8684..5165722 100644
+--- a/tracing/tracing.go
++++ b/tracing/tracing.go
+@@ -31,7 +31,7 @@ import (
+ 	"go.opentelemetry.io/otel/propagation"
+ 	"go.opentelemetry.io/otel/sdk/resource"
+ 	tracesdk "go.opentelemetry.io/otel/sdk/trace"
+-	semconv "go.opentelemetry.io/otel/semconv/v1.40.0"
++	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
+ 	"go.opentelemetry.io/otel/trace"
+ 	"go.opentelemetry.io/otel/trace/noop"
+ 	"google.golang.org/grpc/credentials"
+-- 
+2.54.0
+
